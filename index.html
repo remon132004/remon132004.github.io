@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remon Zarif Nassif — Flutter Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Remon Zarif Nassif — Flutter Developer & CS/AI graduate specializing in scalable cross-platform mobile apps, Clean Architecture, Bloc/Cubit, and Firebase."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Studio Design Tokens & Styles -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Opening Preloader (First Visit Charcoal Counter Splash) -->
+  <div
+    id="page-preloader"
+    aria-hidden="true"
+    class="fixed inset-0 z-[100] bg-[#0F1117] text-white flex flex-col justify-between p-8 sm:p-14"
+  >
+    <div class="flex items-start justify-between">
+      <span class="font-display font-bold text-2xl tracking-tighter text-white/80">RZ<span class="text-[#7C3AED]">.</span></span>
+      <ul id="preloader-words" class="text-right font-display font-bold text-2xl sm:text-4xl space-y-1 text-white/25">
+        <li class="transition-colors duration-200 text-white">Build</li>
+        <li class="transition-colors duration-200">Architect</li>
+        <li class="transition-colors duration-200">Integrate</li>
+        <li class="transition-colors duration-200">Ship</li>
+      </ul>
+    </div>
+
+    <div class="flex items-baseline gap-2">
+      <span id="preloader-count" class="font-display font-bold text-7xl sm:text-9xl tracking-tighter leading-none">0</span>
+      <span class="font-display font-bold text-4xl sm:text-6xl text-[#7C3AED]">%</span>
+    </div>
+  </div>
+
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#6D28D9] focus:text-white focus:font-semibold"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Floating Pill Nav (Wide Studio Bar matching reference) -->
+  <nav
+    id="floating-nav"
+    aria-label="Floating navigation"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center justify-between w-[min(1180px,94vw)] px-6 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-[#EDE9FE] shadow-[0_14px_38px_-10px_rgba(17,24,39,0.14)] opacity-0 -translate-y-4 pointer-events-none transition-all duration-300"
+  >
+    <!-- Left Geometric RZ Monogram Logo -->
+    <a href="#top" aria-label="Remon Zarif Home" class="inline-flex items-center shrink-0">
+      <svg class="h-8 w-auto" viewBox="0 0 68 36" fill="none" aria-hidden="true">
+        <path d="M4 32V4H20C26.5 4 30 7.5 30 13C30 17.5 27.2 20.5 22.8 21.6L31 32H22.2L15 22.2H11.5V32H4ZM11.5 16.5H19C21.6 16.5 23 15.2 23 13C23 10.8 21.6 9.6 19 9.6H11.5V16.5Z" fill="#111827"/>
+        <path d="M35 4H63L45.5 25.5H63.5V32H34L51.5 10.5H35V4Z" fill="#6D28D9"/>
+        <polygon points="31,32 37,22 42,32" fill="#6D28D9"/>
+      </svg>
+    </a>
+
+    <!-- Center Links (hidden on tablet so controls never clip, shown on lg+) -->
+    <div id="floating-nav-links" class="hidden lg:flex items-center gap-4 text-sm font-medium text-[#111827]">
+      <a href="#top" data-nav-target="top" class="px-4 py-1.5 rounded-full bg-[#EDE9FE] text-[#6D28D9] font-semibold transition-colors">Home</a>
+      <a href="#about" data-nav-target="about" data-i18n="nav_about" class="px-4 py-1.5 rounded-full hover:text-[#6D28D9] transition-colors">About</a>
+      <a href="#experience" data-nav-target="experience" data-i18n="nav_experience" class="px-4 py-1.5 rounded-full hover:text-[#6D28D9] transition-colors">Experience</a>
+      <a href="#projects" data-nav-target="projects" data-i18n="nav_work" class="px-4 py-1.5 rounded-full hover:text-[#6D28D9] transition-colors">Work</a>
+      <a href="#skills" data-nav-target="skills" data-i18n="nav_skills" class="px-4 py-1.5 rounded-full hover:text-[#6D28D9] transition-colors">Skills</a>
+      <a href="#contact" data-nav-target="contact" data-i18n="nav_contact" class="px-4 py-1.5 rounded-full hover:text-[#6D28D9] transition-colors">Contact</a>
+    </div>
+
+    <!-- Right Action Circles -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <a
+        href="https://wa.me/201559144876"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        class="w-10 h-10 rounded-full bg-[#efebf8] text-[#25d366] hover:scale-105 flex items-center justify-center transition-transform"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
+        </svg>
+      </a>
+
+      <div class="flex items-center gap-1 bg-[#efebf8] rounded-full p-1">
+        <button type="button" data-lang-toggle="en" aria-label="Switch to English" class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center transition-all cursor-pointer">
+          <svg class="w-5 h-5 rounded-full" viewBox="0 0 36 36" aria-hidden="true">
+            <clipPath id="uk-clip-nav"><circle cx="18" cy="18" r="18"/></clipPath>
+            <g clip-path="url(#uk-clip-nav)">
+              <rect width="36" height="36" fill="#012169"/>
+              <path d="M0,0 L36,36 M36,0 L0,36" stroke="#fff" stroke-width="6"/>
+              <path d="M0,0 L36,36 M36,0 L0,36" stroke="#C8102E" stroke-width="3"/>
+              <path d="M18,0 V36 M0,18 H36" stroke="#fff" stroke-width="10"/>
+              <path d="M18,0 V36 M0,18 H36" stroke="#C8102E" stroke-width="6"/>
+            </g>
+          </svg>
+        </button>
+        <button type="button" data-lang-toggle="ar" aria-label="التبديل إلى العربية" class="w-8 h-8 rounded-full opacity-55 hover:opacity-100 flex items-center justify-center transition-all cursor-pointer">
+          <svg class="w-5 h-5 rounded-full" viewBox="0 0 36 36" aria-hidden="true">
+            <clipPath id="eg-clip-nav"><circle cx="18" cy="18" r="18"/></clipPath>
+            <g clip-path="url(#eg-clip-nav)">
+              <rect width="36" height="12" y="0" fill="#CE1126"/>
+              <rect width="36" height="12" y="12" fill="#FFFFFF"/>
+              <rect width="36" height="12" y="24" fill="#000000"/>
+              <circle cx="18" cy="18" r="3" fill="#C09300"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        data-open-menu
+        aria-label="Open navigation menu"
+        class="w-10 h-10 rounded-full bg-[#18181B] text-white hover:bg-[#6D28D9] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="9" x2="19" y2="9"></line>
+          <line x1="5" y1="15" x2="19" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="pb-8">
+    <!-- ==================== HERO SPLIT BENTO + OVERLAPPING CUTOUT ==================== -->
+    <section id="top" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-3 sm:pt-4">
+      <div class="hero-shell hero-gradient rounded-[30px] sm:rounded-[38px] p-5 sm:p-8 lg:p-11 relative overflow-hidden shadow-2xl min-h-[700px] flex flex-col justify-between">
+        <!-- Concentric decorative wave rings -->
+        <div class="absolute -top-28 left-[32%] w-[440px] h-[440px] rounded-full border-[28px] border-white/[0.06] pointer-events-none"></div>
+        <div class="absolute -top-10 left-[37%] w-[280px] h-[280px] rounded-full border border-white/10 pointer-events-none"></div>
+
+        <!-- PLACEMENT 1: Cutout Portrait bridging the purple & white split (wrapper holds centering so animation never shifts X) -->
+        <div class="hidden lg:block absolute bottom-0 left-[48%] -translate-x-1/2 rtl:left-auto rtl:right-[48%] rtl:translate-x-1/2 h-[74%] z-20 pointer-events-none">
+          <img
+            src="./assets/remon-cutout.png"
+            alt="Remon Zarif Nassif — Flutter Developer"
+            class="hero-cutout-anim cutout-portrait h-full w-auto object-contain"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative flex-1">
+          <!-- LEFT COLUMN (Purple Side) -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-8 py-2 sm:px-2 relative z-10">
+            <div class="space-y-6">
+              <div class="hero-stagger flex items-center justify-between">
+                <a href="#top" aria-label="Remon Zarif Home" class="inline-flex items-center">
+                  <svg class="h-8 w-auto" viewBox="0 0 68 36" fill="none" aria-hidden="true">
+                    <path d="M4 32V4H20C26.5 4 30 7.5 30 13C30 17.5 27.2 20.5 22.8 21.6L31 32H22.2L15 22.2H11.5V32H4ZM11.5 16.5H19C21.6 16.5 23 15.2 23 13C23 10.8 21.6 9.6 19 9.6H11.5V16.5Z" fill="#FFFFFF"/>
+                    <path d="M35 4H63L45.5 25.5H63.5V32H34L51.5 10.5H35V4Z" fill="#FFFFFF"/>
+                    <polygon points="31,32 37,22 42,32" fill="#C4B5FD"/>
+                  </svg>
+                </a>
+                <div class="flex lg:hidden items-center gap-1 bg-white/15 backdrop-blur-sm p-1 rounded-full">
+                  <button type="button" data-lang-toggle="en" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#6D28D9] text-white cursor-pointer">EN</button>
+                  <button type="button" data-lang-toggle="ar" class="px-2.5 py-1 rounded-full text-xs font-semibold text-white/80 cursor-pointer">AR</button>
+                </div>
+              </div>
+
+              <div class="hero-stagger inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-xs sm:text-sm font-medium text-white">
+                <span data-i18n="hero_pill">Remon Zarif • Flutter Developer</span>
+              </div>
+
+              <h1 class="hero-stagger font-display text-5xl sm:text-6xl lg:text-[70px] font-bold text-white leading-[1.01] tracking-tight lg:pe-28">
+                <span data-i18n="hero_h1_1" class="block">Build Mobile</span>
+                <span data-i18n="hero_h1_2" class="block text-[#E9D5FF]">Experiences</span>
+              </h1>
+
+              <!-- CTAs + Floating White Stat Cards (kept cleanly left of portrait) -->
+              <div class="hero-stagger grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch pt-2 lg:max-w-[445px]">
+                <div class="sm:col-span-5 flex flex-col gap-3">
+                  <a
+                    href="#projects"
+                    class="flex items-center justify-between px-5 py-3.5 rounded-full bg-white text-[#111827] font-semibold text-sm shadow-lg hover:bg-[#F5F3FF] transition-colors cursor-pointer"
+                  >
+                    <span class="inline-flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[#6D28D9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                      <span data-i18n="hero_cta_work">View My Work</span>
+                    </span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://wa.me/201559144876"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/35 bg-white/10 text-white font-medium text-sm hover:bg-white/20 transition-colors cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
+                    </svg>
+                    <span data-i18n="hero_cta_wa">Chat on WhatsApp</span>
+                  </a>
+                </div>
+
+                <!-- Floating Stat Card 1 -->
+                <div class="hero-card-pop sm:col-span-3 bg-[#F5F3FF]/95 backdrop-blur-md text-[#111827] rounded-2xl p-4 shadow-xl flex flex-col justify-between">
+                  <span class="inline-flex items-center justify-center w-9 h-9 transition-transform duration-200 hover:scale-110 hover:-rotate-6">
+                    <svg class="w-8 h-8 text-[#6D28D9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="17" rx="3.5" fill="currentColor"></rect>
+                      <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                      <polygon points="12 8.5 13.4 11.4 16.6 11.8 14.3 14 14.9 17.2 12 15.6 9.1 17.2 9.7 14 7.4 11.8 10.6 11.4" fill="#FFFFFF"></polygon>
+                    </svg>
+                  </span>
+                  <div class="mt-2">
+                    <p data-i18n="hero_stat_1_label" class="text-[11px] text-[#64748B] font-medium">Grad Project</p>
+                    <p data-i18n="hero_stat_1_val" class="font-display text-xl font-bold text-[#111827]">A+ Grade</p>
+                  </div>
+                </div>
+
+                <!-- Floating Stat Card 2 -->
+                <div class="hero-card-pop sm:col-span-4 bg-[#F5F3FF]/95 backdrop-blur-md text-[#111827] rounded-2xl p-4 shadow-xl flex flex-col justify-between">
+                  <span class="inline-flex items-center gap-2 text-[11px] font-medium text-[#64748B]">
+                    <svg class="w-7 h-7 text-[#6D28D9] transition-transform duration-200 hover:scale-110 hover:-rotate-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path>
+                    </svg>
+                    <span data-i18n="hero_stat_2_label">Based in Egypt</span>
+                  </span>
+                  <div class="mt-2">
+                    <p data-i18n="hero_stat_2_val" class="font-display text-lg font-bold text-[#6D28D9] leading-tight">Flutter &amp; CS/AI</p>
+                    <p class="text-[11px] text-[#64748B] mt-0.5">Sadat City, Menoufia</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile-only Cutout (no frame) -->
+            <div class="lg:hidden flex justify-center -mb-6 pt-2">
+              <img
+                src="./assets/remon-cutout.png"
+                alt="Remon Zarif Nassif"
+                class="hero-cutout-anim cutout-portrait h-52 w-auto object-contain"
+              />
+            </div>
+
+            <!-- Bottom Frosted Programs Strip (z-30 in front of bottom suit edge) -->
+            <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/55 backdrop-blur-md border border-white/15 px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <span data-i18n="hero_trusted" class="font-mono-label text-[10px] tracking-widest uppercase text-[#C4B5FD]">
+                PROGRAMS &amp; COMMUNITIES
+              </span>
+              <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-display font-semibold text-white/95">
+                <span>DEPI</span>
+                <span class="text-white/30">|</span>
+                <span>ITIDA</span>
+                <span class="text-white/30">|</span>
+                <span>NTI</span>
+                <span class="text-white/30">|</span>
+                <span>EasyLearn</span>
+                <span class="text-white/30">|</span>
+                <span>Sadat City Univ.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN (White Inset Card) -->
+          <div class="lg:col-span-6 relative">
+            <div class="hero-white-card bg-white rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 h-full shadow-xl flex flex-col justify-between relative">
+              <!-- Inset Top Bar -->
+              <div class="hero-stagger flex items-center justify-between gap-2 pb-4 lg:ps-1">
+                <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-3.5 text-xs sm:text-sm font-semibold text-[#111827] whitespace-nowrap">
+                  <a href="#about" data-i18n="nav_about" class="hover:text-[#6D28D9] transition-colors">About</a>
+                  <a href="#experience" data-i18n="nav_experience" class="hover:text-[#6D28D9] transition-colors">Experience</a>
+                  <a href="#projects" data-i18n="nav_work" class="hover:text-[#6D28D9] transition-colors">Work</a>
+                  <a href="#skills" data-i18n="nav_skills" class="hover:text-[#6D28D9] transition-colors">Skills</a>
+                  <a href="#contact" data-i18n="nav_contact" class="hover:text-[#6D28D9] transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-2 ml-auto shrink-0">
+                  <!-- WhatsApp Circle -->
+                  <a
+                    href="https://wa.me/201559144876"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    class="w-10 h-10 rounded-full bg-[#efebf8] text-[#25d366] hover:scale-105 flex items-center justify-center transition-transform"
+                  >
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
+                    </svg>
+                  </a>
+
+                  <!-- Circular Flag EN / AR Toggle -->
+                  <div class="hidden lg:flex items-center gap-1 bg-[#efebf8] rounded-full p-1">
+                    <button
+                      type="button"
+                      data-lang-toggle="en"
+                      aria-label="Switch to English"
+                      class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center transition-all cursor-pointer"
+                    >
+                      <svg class="w-5 h-5 rounded-full" viewBox="0 0 36 36" aria-hidden="true">
+                        <clipPath id="uk-clip"><circle cx="18" cy="18" r="18"/></clipPath>
+                        <g clip-path="url(#uk-clip)">
+                          <rect width="36" height="36" fill="#012169"/>
+                          <path d="M0,0 L36,36 M36,0 L0,36" stroke="#fff" stroke-width="6"/>
+                          <path d="M0,0 L36,36 M36,0 L0,36" stroke="#C8102E" stroke-width="3"/>
+                          <path d="M18,0 V36 M0,18 H36" stroke="#fff" stroke-width="10"/>
+                          <path d="M18,0 V36 M0,18 H36" stroke="#C8102E" stroke-width="6"/>
+                        </g>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      data-lang-toggle="ar"
+                      aria-label="التبديل إلى العربية"
+                      class="w-8 h-8 rounded-full opacity-55 hover:opacity-100 flex items-center justify-center transition-all cursor-pointer"
+                    >
+                      <svg class="w-5 h-5 rounded-full" viewBox="0 0 36 36" aria-hidden="true">
+                        <clipPath id="eg-clip"><circle cx="18" cy="18" r="18"/></clipPath>
+                        <g clip-path="url(#eg-clip)">
+                          <rect width="36" height="12" y="0" fill="#CE1126"/>
+                          <rect width="36" height="12" y="12" fill="#FFFFFF"/>
+                          <rect width="36" height="12" y="24" fill="#000000"/>
+                          <circle cx="18" cy="18" r="3" fill="#C09300"/>
+                        </g>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Menu Circle (opens studio menu drawer on all viewports) -->
+                  <button
+                    id="mobile-menu-btn"
+                    type="button"
+                    data-open-menu
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="studio-menu-drawer"
+                    class="w-10 h-10 rounded-full bg-[#efebf8] text-[#6D28D9] hover:scale-105 flex items-center justify-center transition-transform cursor-pointer"
+                  >
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                      <line x1="4" y1="7" x2="20" y2="7"></line>
+                      <line x1="4" y1="12" x2="20" y2="12"></line>
+                      <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mobile Drawer -->
+              <div id="mobile-menu" class="hidden sm:hidden py-3 border-b border-[#F1F5F9] space-y-1.5">
+                <a href="#about" data-i18n="nav_about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">About</a>
+                <a href="#experience" data-i18n="nav_experience" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">Experience</a>
+                <a href="#projects" data-i18n="nav_work" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">Work</a>
+                <a href="#skills" data-i18n="nav_skills" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">Skills</a>
+                <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold bg-[#6D28D9] text-white text-center">Contact</a>
+              </div>
+
+              <!-- Intro & Disciplines (shifted left into open white space, bigger text & icons) -->
+              <div class="space-y-5 py-3 hero-stagger lg:ps-[28%]">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F3FF] border border-[#EDE9FE] text-sm font-medium text-[#64748B]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#6D28D9]"></span>
+                  <span data-i18n="hero_avail">Available for work</span>
+                </span>
+
+                <div>
+                  <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#111827] leading-tight">
+                    <span data-i18n="hero_hi">Hi, I’m </span><span class="text-[#6D28D9]">Remon.</span>
+                  </h2>
+                  <p class="text-lg sm:text-xl text-[#475569] mt-2 leading-relaxed">
+                    <span data-i18n="hero_sub">I build scalable mobile apps for </span>
+                    <span data-i18n="hero_sub_hl" class="text-[#6D28D9] font-semibold">Android, iOS &amp; AI-powered products.</span>
+                  </p>
+                </div>
+
+                <ul class="space-y-3.5 text-base sm:text-lg text-[#334155]">
+                  <li class="flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-[14px] bg-gradient-to-br from-white to-[#f2edff] border border-[#ebe5fa] shadow-[0_6px_16px_-4px_rgba(109,40,217,0.16)] flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-110 hover:-rotate-3">
+                      <svg class="w-7 h-7 text-[#6D28D9]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="3" width="11" height="15" rx="2.5" fill="currentColor" opacity="0.35"></rect>
+                        <rect x="9" y="6" width="11" height="15" rx="2.5" fill="currentColor"></rect>
+                      </svg>
+                    </span>
+                    <span data-i18n="disc_1" class="font-medium">Flutter &amp; Dart Development</span>
+                  </li>
+                  <li class="flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-[14px] bg-gradient-to-br from-white to-[#f2edff] border border-[#ebe5fa] shadow-[0_6px_16px_-4px_rgba(109,40,217,0.16)] flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-110 hover:-rotate-3">
+                      <svg class="w-7 h-7 text-[#6D28D9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                        <circle cx="11" cy="11" r="2"></circle>
+                      </svg>
+                    </span>
+                    <span data-i18n="disc_2" class="font-medium">Clean Architecture (Bloc / Cubit)</span>
+                  </li>
+                  <li class="flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-[14px] bg-gradient-to-br from-white to-[#f2edff] border border-[#ebe5fa] shadow-[0_6px_16px_-4px_rgba(109,40,217,0.16)] flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-110 hover:-rotate-3">
+                      <svg class="w-7 h-7 text-[#6D28D9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="9.5" cy="9.5" r="5" opacity="0.45"></circle>
+                        <circle cx="14.5" cy="9.5" r="5" opacity="0.65"></circle>
+                        <circle cx="12" cy="14.5" r="5" opacity="0.85"></circle>
+                      </svg>
+                    </span>
+                    <span data-i18n="disc_3" class="font-medium">Firebase &amp; RESTful APIs</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Quote Card + 5 Circular Tool Badges (shifted left, bigger icons) -->
+              <div class="hero-stagger space-y-4 pt-2 lg:ps-[28%]">
+                <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 flex items-start gap-4">
+                  <img src="./assets/remon-cutout.png" alt="" class="w-12 h-12 rounded-xl bg-[#EDE9FE] object-cover object-top shrink-0" />
+                  <div>
+                    <p class="text-sm font-bold text-[#111827]">Remon Zarif Nassif <span class="font-normal text-[#64748B]">· Flutter Developer</span></p>
+                    <p data-i18n="hero_quote" class="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
+                      “Passionate about building reliable mobile solutions, clean architecture, and intuitive user interfaces.”
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <!-- Flutter (Official) -->
+                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Flutter">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357L14.314 0zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" fill="#47C5FB"/>
+                      <path d="M14.328 24l-6.471-6.47 3.68-3.68 6.47 6.47L14.328 24z" fill="#00569E"/>
+                      <path d="M11.537 13.85l-3.68 3.68 3.68 3.68 3.68-3.68-3.68-3.68z" fill="#00B5F8"/>
+                    </svg>
+                  </span>
+
+                  <!-- Dart (Official) -->
+                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Dart">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5.5 5.5L2 9v8.5l3.5 3.5H14l3.5-3.5L5.5 5.5z" fill="#00D2B8"/>
+                      <path d="M5.5 5.5H14l7.5 7.5v5.5H18l-12.5-13z" fill="#0081C6"/>
+                      <path d="M5.5 5.5l12.5 13H9.5L5.5 14.5v-9z" fill="#00A8E8"/>
+                      <path d="M9.5 18.5H18l3.5-3.5v-2l-7.5-7.5H5.5l4 13z" fill="#005B9E" opacity="0.25"/>
+                    </svg>
+                  </span>
+
+                  <!-- Firebase (Official) -->
+                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Firebase">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4.5 19.2L7.3 2.5c.1-.6.9-.7 1.2-.2l3 5.6-7 11.3z" fill="#FFA000"/>
+                      <path d="M4.5 19.2l9.7-9.6 2.9 5.5-12.6 4.1z" fill="#F57C00"/>
+                      <path d="M19.5 19.2l-2.3-13.9c-.1-.5-.8-.7-1.1-.3L4.5 19.2l7.2 4c.4.2.9.2 1.3 0l6.5-4z" fill="#FFCA28"/>
+                    </svg>
+                  </span>
+
+                  <!-- Git (Official) -->
+                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Git">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22.6 11.1L12.9 1.4c-.5-.5-1.3-.5-1.8 0L9.1 3.4l2.5 2.5c.6-.2 1.3-.1 1.7.4.5.5.6 1.2.4 1.8l2.4 2.4c.6-.2 1.3-.1 1.7.4.7.7.7 1.8 0 2.5s-1.8.7-2.5 0c-.5-.5-.6-1.2-.4-1.8l-2.2-2.2v5.9c.2.1.3.2.5.4.7.7.7 1.8 0 2.5s-1.8.7-2.5 0-.7-1.8 0-2.5c.2-.2.4-.3.7-.4V9.3c-.3-.1-.5-.2-.7-.4-.5-.5-.6-1.2-.4-1.8L7.8 4.7 1.4 11.1c-.5.5-.5 1.3 0 1.8l9.7 9.7c.5.5 1.3.5 1.8 0l9.7-9.7c.5-.5.5-1.3 0-1.8z" fill="#F05032"/>
+                    </svg>
+                  </span>
+
+                  <!-- VS Code (Official) -->
+                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="VS Code">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M17.5 2L7.7 11l-4.2-3.2L2 8.7l3.8 3.3L2 15.3l1.5.9L7.7 13l9.8 9 4.5-2.1V4.1L17.5 2zm0 4.6v10.8L11 12l6.5-5.4z" fill="#007ACC"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01. ABOUT (WORD-BY-WORD REVEAL IN SELECTION FRAME) ==================== -->
+    <section id="about" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-24">
+      <p data-i18n="about_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-10">
+        01 — ABOUT ME
+      </p>
+
+      <div class="grid-item selection-frame rounded-lg p-6 sm:p-10 mb-8">
+        <span class="selection-frame-label">About.widget · 725 × 398</span>
+        <span class="frame-handle tl" aria-hidden="true"></span>
+        <span class="frame-handle tr" aria-hidden="true"></span>
+        <span class="frame-handle bl" aria-hidden="true"></span>
+        <span class="frame-handle br" aria-hidden="true"></span>
+
+        <h2 id="about-typewriter" data-i18n="about_headline" class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+          I BUILD MOBILE APPS THAT RUN FAST, SCALE CLEANLY &amp; SOLVE REAL PROBLEMS.
+        </h2>
+      </div>
+
+      <p data-i18n="about_copy" class="grid-item text-lg sm:text-xl text-[#475569] leading-relaxed max-w-4xl mb-10">
+        Flutter Developer with a degree in Computer Science and Artificial Intelligence (Sadat City University, 2023–2026), specializing in building scalable, high-performance cross-platform mobile applications. Proficient in Flutter and Dart, with hands-on experience in state management (Bloc/Cubit, Provider), RESTful API integration, Firebase, and database management.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <p data-i18n="stat_1_num" class="font-display text-3xl font-bold text-[#6D28D9]">A+</p>
+          <p data-i18n="stat_1_lbl" class="text-sm text-[#64748B] mt-1">Sayartii Grad Project</p>
+        </div>
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <p data-i18n="stat_2_num" class="font-display text-3xl font-bold text-[#111827]">4+</p>
+          <p data-i18n="stat_2_lbl" class="text-sm text-[#64748B] mt-1">Shipped Flutter Apps</p>
+        </div>
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <p data-i18n="stat_3_num" class="font-display text-3xl font-bold text-[#111827]">CS &amp; AI</p>
+          <p data-i18n="stat_3_lbl" class="text-sm text-[#64748B] mt-1">Sadat City University</p>
+        </div>
+      </div>
+
+      <div class="grid-item flex flex-wrap items-center gap-3">
+        <a href="#experience" class="px-6 py-3 rounded-full bg-[#6D28D9] text-white font-semibold text-sm hover:bg-[#5B21B6] transition-colors cursor-pointer">
+          <span data-i18n="about_cta_exp">View Experience</span>
+        </a>
+        <button
+          type="button"
+          data-copy="remon132004@gmail.com"
+          data-copy-label="Email"
+          class="px-6 py-3 rounded-full bg-white border border-[#E2E8F0] text-[#111827] font-semibold text-sm hover:border-[#6D28D9] transition-colors cursor-pointer"
+        >
+          <span data-i18n="about_cta_copy">Copy Email</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CROSSED DIAGONAL MARQUEE RIBBONS ==================== -->
+    <section aria-label="Tech stack marquee" class="relative py-10 overflow-hidden select-none">
+      <div class="bg-[#EDE9FE] border-y border-[#DDD6FE] py-3.5 -rotate-2 scale-105">
+        <div class="marquee-track gap-8 font-display font-bold text-sm sm:text-base text-[#5B21B6] uppercase tracking-wider">
+          <span>Flutter</span><span>✦</span>
+          <span>Dart</span><span>✦</span>
+          <span>Bloc &amp; Cubit</span><span>✦</span>
+          <span>Provider</span><span>✦</span>
+          <span>Clean Architecture</span><span>✦</span>
+          <span>Firebase</span><span>✦</span>
+          <span>RESTful APIs</span><span>✦</span>
+          <span>SQLite</span><span>✦</span>
+          <span>Git &amp; GitHub</span><span>✦</span>
+          <span>Flutter</span><span>✦</span>
+          <span>Dart</span><span>✦</span>
+          <span>Bloc &amp; Cubit</span><span>✦</span>
+          <span>Provider</span><span>✦</span>
+          <span>Clean Architecture</span><span>✦</span>
+          <span>Firebase</span><span>✦</span>
+          <span>RESTful APIs</span><span>✦</span>
+          <span>SQLite</span><span>✦</span>
+          <span>Git &amp; GitHub</span><span>✦</span>
+        </div>
+      </div>
+
+      <div class="bg-[#6D28D9] py-3.5 rotate-2 scale-105 shadow-xl -mt-3">
+        <div class="marquee-track-reverse gap-8 font-display font-bold text-sm sm:text-base text-white uppercase tracking-wider">
+          <span>MVVM</span><span>•</span>
+          <span>Dio &amp; Postman</span><span>•</span>
+          <span>Firestore</span><span>•</span>
+          <span>Google Maps</span><span>•</span>
+          <span>PostgreSQL</span><span>•</span>
+          <span>Android Studio</span><span>•</span>
+          <span>VS Code</span><span>•</span>
+          <span>Python &amp; AI</span><span>•</span>
+          <span>MVVM</span><span>•</span>
+          <span>Dio &amp; Postman</span><span>•</span>
+          <span>Firestore</span><span>•</span>
+          <span>Google Maps</span><span>•</span>
+          <span>PostgreSQL</span><span>•</span>
+          <span>Android Studio</span><span>•</span>
+          <span>VS Code</span><span>•</span>
+          <span>Python &amp; AI</span><span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. EXPERIENCE (HANGING LANYARDS WITH STRAPS & RAIL) ==================== -->
+    <section id="experience" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-24 relative">
+      <!-- Watermark Typography -->
+      <div class="hidden md:block absolute inset-x-0 top-36 text-center pointer-events-none select-none overflow-hidden">
+        <span class="font-display font-bold text-[120px] lg:text-[160px] tracking-tight text-[#6D28D9]/[0.04] uppercase leading-none">
+          TEAMS
+        </span>
+      </div>
+
+      <div class="text-center mb-10 relative z-10">
+        <p data-i18n="exp_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
+          02 — EXPERIENCE
+        </p>
+        <div class="inline-block selection-frame rounded-md px-6 py-3">
+          <span class="selection-frame-label">Experience.widget · 694 × 99</span>
+          <span class="frame-handle tl" aria-hidden="true"></span>
+          <span class="frame-handle tr" aria-hidden="true"></span>
+          <span class="frame-handle bl" aria-hidden="true"></span>
+          <span class="frame-handle br" aria-hidden="true"></span>
+          <h2 data-i18n="exp_headline" class="font-display text-2xl sm:text-4xl font-bold text-[#111827]">
+            EVERY BADGE I'VE WORN
+          </h2>
+        </div>
+        <p data-i18n="exp_sub" class="text-sm text-[#64748B] mt-3 italic">Different teams &amp; programs. Same passion.</p>
+      </div>
+
+      <!-- Horizontal Rail for Hanging Lanyards -->
+      <div class="hidden lg:block h-2 bg-gradient-to-r from-transparent via-[#94A3B8]/60 to-transparent rounded-full"></div>
+
+      <!-- Mobile Swipe Hint -->
+      <p class="sm:hidden text-center font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe badges →</p>
+
+      <!-- 4 Hanging Lanyards (Mobile Swipe Carousel -> Desktop Grid) -->
+      <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 relative z-10">
+        <!-- Badge 01 -->
+        <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:-rotate-2">
+          <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
+          <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
+            <div>
+              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+                <span class="text-[#6D28D9] font-bold">N°01</span>
+                <span>Hybrid</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#111827]">DEPI</h3>
+              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Flutter Development Intern</p>
+              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Nov 2025 – Jul 2026</p>
+              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
+                <li>Completed the full Flutter Development track.</li>
+                <li>Completed English language training.</li>
+                <li>Delivered required freelancing gigs.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
+              <div class="barcode-lines"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Badge 02 -->
+        <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:rotate-2">
+          <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
+          <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
+            <div>
+              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+                <span class="text-[#6D28D9] font-bold">N°02</span>
+                <span>Remote</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#111827]">ITIDA · EYouth</h3>
+              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Freelancing Intern</p>
+              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Mar 2026 – May 2026</p>
+              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
+                <li>ITIDA GIGs 3-month structured freelancing program.</li>
+                <li>Wrote proposals, completed paid gigs &amp; managed clients.</li>
+                <li>Attended weekly mentorship sessions.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
+              <div class="barcode-lines"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Badge 03 -->
+        <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:-rotate-1">
+          <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
+          <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
+            <div>
+              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+                <span class="text-[#6D28D9] font-bold">N°03</span>
+                <span>Remote</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#111827]">EasyLearn Academy</h3>
+              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Flutter Developer (Boot Camp)</p>
+              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Oct 2025</p>
+              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
+                <li>Intensive Flutter Boot Camp on real-world apps.</li>
+                <li>Practiced state management, architecture &amp; clean workflows.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
+              <div class="barcode-lines"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Badge 04 -->
+        <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:rotate-2">
+          <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
+          <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
+            <div>
+              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+                <span class="text-[#6D28D9] font-bold">N°04</span>
+                <span>Menoufia</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#111827]">NTI</h3>
+              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Flutter Developer</p>
+              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Aug 2025 – Sep 2025</p>
+              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
+                <li>Built &amp; shipped cross-platform Flutter apps.</li>
+                <li>Provider, Bloc/Cubit, REST APIs, SQLite &amp; Firebase.</li>
+                <li>Git &amp; GitHub, client scoping &amp; teamwork.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
+              <div class="barcode-lines"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Education Banner -->
+      <div class="grid-item bg-white border border-[#DDD6FE] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="inline-block font-mono-label text-xs font-semibold px-3 py-1 rounded-full bg-[#EDE9FE] text-[#6D28D9]">
+            Sept 2023 – 2026
+          </span>
+          <h3 data-i18n="edu_title" class="font-display text-xl sm:text-2xl font-bold text-[#111827]">
+            Bachelor of Computer Science &amp; Artificial Intelligence
+          </h3>
+          <p data-i18n="edu_school" class="text-sm text-[#64748B]">Sadat City University · Menoufia, Egypt</p>
+        </div>
+
+        <div class="bg-[#F5F3FF] border border-[#DDD6FE] rounded-2xl p-5 md:max-w-md">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span data-i18n="edu_grad" class="font-display font-bold text-sm text-[#111827]">Graduation Project: Sayartii</span>
+            <span class="font-mono-label text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#6D28D9] text-white">Grade: A+</span>
+          </div>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            AI-powered system that predicts car faults from OBD diagnostic data using an AI model and displays live vehicle data in real time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. SELECTED WORK (TILTED MOCKUPS + LIST|GRID) ==================== -->
+    <section id="projects" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p data-i18n="work_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
+            03 — SELECTED WORK
+          </p>
+          <div class="inline-block selection-frame rounded-md px-5 py-2.5">
+            <span class="selection-frame-label">Work.widget · 654 × 118</span>
+            <span class="frame-handle tl" aria-hidden="true"></span>
+            <span class="frame-handle tr" aria-hidden="true"></span>
+            <span class="frame-handle bl" aria-hidden="true"></span>
+            <span class="frame-handle br" aria-hidden="true"></span>
+            <h2 data-i18n="work_headline" class="font-display text-2xl sm:text-4xl font-bold text-[#111827]">
+              SELECTED WORK
+            </h2>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center bg-white border border-[#E2E8F0] rounded-full p-1 self-start md:self-auto">
+          <button type="button" data-view-mode="grid" aria-pressed="true" class="px-4 py-1.5 rounded-full text-xs font-mono-label font-semibold bg-[#6D28D9] text-white transition-colors cursor-pointer">GRID</button>
+          <button type="button" data-view-mode="list" aria-pressed="false" class="px-4 py-1.5 rounded-full text-xs font-mono-label font-semibold text-[#64748B] transition-colors cursor-pointer">LIST</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs font-semibold border bg-[#6D28D9] text-white border-[#6D28D9] transition-colors cursor-pointer">All <span class="opacity-75 ml-1">4</span></button>
+        <button type="button" data-filter="ai" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer">AI &amp; Mobile <span class="opacity-75 ml-1">1</span></button>
+        <button type="button" data-filter="api" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer">REST API <span class="opacity-75 ml-1">3</span></button>
+        <button type="button" data-filter="ui" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer">UI &amp; Utility <span class="opacity-75 ml-1">2</span></button>
+      </div>
+
+      <p class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe projects →</p>
+
+      <div id="work-container" class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid md:grid-cols-2 sm:gap-6">
+        <!-- 01 Sayartii -->
+        <article data-category="ai api" class="grid-item work-card snap-center shrink-0 w-[84vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden">
+          <div class="rounded-2xl bg-[#EDE9FE]/60 p-5">
+            <div class="mockup-tilt rounded-2xl bg-gradient-to-br from-[#6D28D9] to-[#4338CA] p-5 text-white flex items-center justify-between shadow-lg">
+              <div>
+                <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#E9D5FF]">01 · Graduation Project</span>
+                <h3 class="font-display text-2xl font-bold mt-1">Sayartii</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white text-[#6D28D9] font-mono-label text-xs font-bold">A+</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 flex-1">
+            <p class="text-base text-[#475569] leading-relaxed">
+              AI-powered app that predicts car faults using OBD diagnostic data and displays live vehicle data in real time. Graded A+.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">AI Model</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">OBD Real-Time</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 Bookly App -->
+        <article data-category="api ui" class="grid-item work-card snap-center shrink-0 w-[84vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden">
+          <div class="rounded-2xl bg-[#EDE9FE]/60 p-5">
+            <div class="mockup-tilt rounded-2xl bg-white border border-[#DDD6FE] p-5 text-[#111827] flex items-center justify-between shadow-lg">
+              <div>
+                <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#6D28D9]">02 · Digital Library</span>
+                <h3 class="font-display text-2xl font-bold mt-1">Bookly App</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs">↗</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 flex-1">
+            <p class="text-base text-[#475569] leading-relaxed">
+              Online bookstore app that works like a digital library, allowing users to browse and buy books online.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">Dart</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">REST API</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 Movie App -->
+        <article data-category="api" class="grid-item work-card snap-center shrink-0 w-[84vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden">
+          <div class="rounded-2xl bg-[#EDE9FE]/60 p-5">
+            <div class="mockup-tilt rounded-2xl bg-white border border-[#DDD6FE] p-5 text-[#111827] flex items-center justify-between shadow-lg">
+              <div>
+                <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#6D28D9]">03 · Entertainment</span>
+                <h3 class="font-display text-2xl font-bold mt-1">Movie App</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs">↗</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 flex-1">
+            <p class="text-base text-[#475569] leading-relaxed">
+              App for browsing movies, fetching data from a REST API, and displaying categories and detailed info with smooth state management.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">RESTful API</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">State Management</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 BMI App -->
+        <article data-category="ui" class="grid-item work-card snap-center shrink-0 w-[84vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden">
+          <div class="rounded-2xl bg-[#EDE9FE]/60 p-5">
+            <div class="mockup-tilt rounded-2xl bg-white border border-[#DDD6FE] p-5 text-[#111827] flex items-center justify-between shadow-lg">
+              <div>
+                <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#6D28D9]">04 · Health Utility</span>
+                <h3 class="font-display text-2xl font-bold mt-1">BMI App</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs">↗</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 flex-1">
+            <p class="text-base text-[#475569] leading-relaxed">
+              Body Mass Index calculator with a clean, responsive UI and instant results.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">Responsive UI</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">Custom Widgets</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 04. SKILLS & TECH STACK ==================== -->
+    <section id="skills" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
+      <div class="mb-10">
+        <p data-i18n="skills_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-2">
+          04 — CAPABILITIES
+        </p>
+        <h2 data-i18n="skills_headline" class="font-display text-2xl sm:text-4xl font-bold text-[#111827]">
+          SKILLS &amp; TECH STACK
+        </h2>
+      </div>
+
+      <p class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe skills →</p>
+
+      <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+        <div class="grid-item snap-center shrink-0 w-[82vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <h3 class="font-mono-label text-xs font-bold uppercase text-[#6D28D9] mb-3">Mobile Development</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">Flutter</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">Dart</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Android (Java)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Clean Architecture</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">MVVM</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Bloc / Cubit / Provider</span>
+          </div>
+        </div>
+
+        <div class="grid-item snap-center shrink-0 w-[82vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <h3 class="font-mono-label text-xs font-bold uppercase text-[#6D28D9] mb-3">Firebase &amp; Cloud</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">Authentication</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">Firestore</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Realtime Database (basic)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Storage</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Cloud Messaging</span>
+          </div>
+        </div>
+
+        <div class="grid-item snap-center shrink-0 w-[82vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <h3 class="font-mono-label text-xs font-bold uppercase text-[#6D28D9] mb-3">APIs &amp; UI/UX</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">RESTful APIs</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">Dio &amp; Postman</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Responsive Layouts</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Custom Widgets</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Animations</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Google Maps · Camera · Image Picker</span>
+          </div>
+        </div>
+
+        <div class="grid-item snap-center shrink-0 w-[82vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-2xl p-5">
+          <h3 class="font-mono-label text-xs font-bold uppercase text-[#6D28D9] mb-3">Databases, Languages &amp; Tools</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] text-[#111827]">SQLite · MySQL · PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Dart · Java · Python · C# · C++</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">HTML · CSS · JS · .NET</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">Git · GitHub · Android Studio · VS Code</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5 mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-mono-label font-bold text-[#6D28D9] mr-1">SOFT SKILLS:</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Problem Solving</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Research</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Communication</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Teamwork</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Adaptability</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Time Management</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Attention to Detail</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Self-Motivation</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs shrink-0">
+          <span class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] font-semibold">Arabic: Native</span>
+          <span class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#334155] font-semibold">English: Very Good</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO PURPLE FOOTER (EXACT REFERENCE MATCH) ==================== -->
+    <footer id="contact" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-12">
+      <div class="hero-gradient footer-tab rounded-[32px] px-6 sm:px-12 lg:px-14 pt-10 pb-0 text-white relative shadow-2xl">
+        <!-- Top Row: Name + Centered Headline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-6 mb-10 relative z-10">
+          <div class="lg:col-span-3">
+            <p class="font-display font-bold text-lg sm:text-xl leading-tight tracking-tight text-white uppercase">
+              REMON<br />ZARIF NASSIF
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 text-center">
+            <h2 data-i18n="footer_headline" class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.02] tracking-tight uppercase">
+              <span class="block text-white">ALWAYS OPEN</span>
+              <span class="block text-[#C4B5FD]">FOR WHAT’S NEXT.</span>
+            </h2>
+          </div>
+
+          <div class="hidden lg:block lg:col-span-3"></div>
+        </div>
+
+        <!-- 3-Column Middle: PAGES | PORTRAIT | FOLLOW ME -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-10">
+          <!-- Left: PAGES -->
+          <div class="lg:col-span-4 pb-10 space-y-4 lg:ps-8">
+            <p data-i18n="footer_pages" class="font-mono-label text-[11px] uppercase tracking-widest text-[#C4B5FD]">PAGES</p>
+            <ul class="space-y-1.5 font-display font-bold text-2xl sm:text-3xl tracking-tight uppercase">
+              <li>
+                <a href="#top" class="inline-flex items-center gap-2.5 text-white">
+                  <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                  <span>HOME</span>
+                </a>
+              </li>
+              <li><a href="#about" data-i18n="nav_about" class="text-[#C4B5FD] hover:text-white transition-colors">ABOUT</a></li>
+              <li><a href="#experience" data-i18n="nav_experience" class="text-[#C4B5FD] hover:text-white transition-colors">EXPERIENCE</a></li>
+              <li><a href="#projects" data-i18n="nav_work" class="text-[#C4B5FD] hover:text-white transition-colors">WORK</a></li>
+              <li><a href="#contact" data-i18n="nav_contact" class="text-[#C4B5FD] hover:text-white transition-colors">CONTACT</a></li>
+            </ul>
+          </div>
+
+          <!-- Center: Cutout Portrait anchored to bottom + LET'S TALK Pill -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-end relative">
+            <img
+              src="./assets/remon-cutout.png"
+              alt="Remon Zarif Nassif"
+              class="cutout-portrait h-64 sm:h-72 lg:h-80 w-auto object-contain relative z-20"
+            />
+            <a
+              href="mailto:remon132004@gmail.com"
+              class="absolute bottom-5 z-30 inline-flex items-center gap-2.5 px-7 py-3 rounded-2xl bg-gradient-to-r from-[#EDE9FE] to-white text-[#111827] font-display font-bold text-sm shadow-2xl hover:scale-105 transition-transform cursor-pointer"
+            >
+              <span data-i18n="footer_cta">LET'S TALK</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Right: FOLLOW ME (with Official Khamsat Icon + WhatsApp + LinkedIn + Email + Phone) -->
+          <div class="lg:col-span-4 pb-10 space-y-3 lg:pe-6">
+            <p data-i18n="footer_connect" class="font-mono-label text-[11px] uppercase tracking-widest text-[#C4B5FD]">FOLLOW ME</p>
+            <div class="space-y-2.5">
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/201559144876"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+              >
+                <span class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
+                    </svg>
+                  </span>
+                  <span>WHATSAPP</span>
+                </span>
+                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+              </a>
+
+              <!-- Khamsat (Official Brand Mark) -->
+              <a
+                href="https://khamsat.com/user/remon132004"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+              >
+                <span class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-[#F59E0B] bg-[#F59E0B]/15 flex items-center justify-center transition-colors">
+                    <!-- Official Khamsat Emblem (Golden Orange Hexagon/Square + Arabic ٥) -->
+                    <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <rect x="2" y="2" width="28" height="28" rx="6" fill="#F29400"/>
+                      <path d="M16 7.2C12.1 7.2 9.4 9.7 9.4 13.1C9.4 15.6 10.9 17.5 13.3 18.4C11.1 19.3 9.7 21.1 9.7 23.4C9.7 24.1 10.2 24.7 11 24.7H21C21.8 24.7 22.3 24.1 22.3 23.4C22.3 21.1 20.9 19.3 18.7 18.4C21.1 17.5 22.6 15.6 22.6 13.1C22.6 9.7 19.9 7.2 16 7.2ZM16 10.4C18 10.4 19.3 11.6 19.3 13.3C19.3 15 18 16.2 16 16.2C14 16.2 12.7 15 12.7 13.3C12.7 11.6 14 10.4 16 10.4ZM16 19.4C18 19.4 19.1 20.4 19.2 21.9H12.8C12.9 20.4 14 19.4 16 19.4Z" fill="#FFFFFF"/>
+                    </svg>
+                  </span>
+                  <span>KHAMSAT</span>
+                </span>
+                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://linkedin.com/in/remonzarif"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+              >
+                <span class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center font-display font-bold text-xs transition-colors">in</span>
+                  <span>LINKEDIN</span>
+                </span>
+                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+              </a>
+
+              <!-- Email -->
+              <a
+                href="mailto:remon132004@gmail.com"
+                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+              >
+                <span class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                      <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                  </span>
+                  <span>EMAIL</span>
+                </span>
+                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+              </a>
+
+              <!-- Phone -->
+              <a
+                href="tel:01559144876"
+                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+              >
+                <span class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <span>01559144876</span>
+                </span>
+                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Programs Strip behind portrait -->
+        <div class="relative z-10 border-t border-white/15 py-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-display font-semibold text-white/75">
+          <div class="flex flex-wrap items-center gap-5">
+            <span>DEPI</span>
+            <span class="text-white/25">|</span>
+            <span>ITIDA</span>
+            <span class="text-white/25">|</span>
+            <span>NTI</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-5">
+            <span>EasyLearn</span>
+            <span class="text-white/25">|</span>
+            <span>Sayartii</span>
+            <span class="text-white/25">|</span>
+            <span>Sadat City Univ.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal Bar underneath purple card -->
+      <div class="px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
+        <p>© 2026 Remon Zarif Nassif</p>
+        <p class="font-mono-label uppercase tracking-wider">Sadat City, Menoufia, Egypt</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Studio Full-Screen Navigation Drawer (Light Canvas + Purple Accent matching reference) -->
+  <div
+    id="studio-menu-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site Navigation"
+    class="fixed inset-0 z-[90] bg-[#F9F8FC] text-[#111827] p-6 sm:p-10 flex flex-col justify-between opacity-0 pointer-events-none transition-opacity duration-300 overflow-y-auto"
+    style="background-image: radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.14), transparent 36%);"
+  >
+    <!-- Top Bar: Dark+Purple RZ Logo & Flags + Purple Close Circle -->
+    <div class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <a href="#top" data-close-menu class="inline-flex items-center">
+        <svg class="h-8 w-auto" viewBox="0 0 68 36" fill="none" aria-hidden="true">
+          <path d="M4 32V4H20C26.5 4 30 7.5 30 13C30 17.5 27.2 20.5 22.8 21.6L31 32H22.2L15 22.2H11.5V32H4ZM11.5 16.5H19C21.6 16.5 23 15.2 23 13C23 10.8 21.6 9.6 19 9.6H11.5V16.5Z" fill="#111827"/>
+          <path d="M35 4H63L45.5 25.5H63.5V32H34L51.5 10.5H35V4Z" fill="#6D28D9"/>
+          <polygon points="31,32 37,22 42,32" fill="#6D28D9"/>
+        </svg>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1 bg-white border border-[#EDE9FE] shadow-sm rounded-full p-1">
+          <button type="button" data-lang-toggle="en" aria-label="Switch to English" class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-5 h-5 rounded-full" viewBox="0 0 36 36" aria-hidden="true">
+              <clipPath id="uk-clip-drawer"><circle cx="18" cy="18" r="18"/></clipPath>
+              <g clip-path="url(#uk-clip-drawer)">
+                <rect width="36" height="36" fill="#012169"/>
+                <path d="M0,0 L36,36 M36,0 L0,36" stroke="#fff" stroke-width="6"/>
+                <path d="M0,0 L36,36 M36,0 L0,36" stroke="#C8102E" stroke-width="3"/>
+                <path d="M18,0 V36 M0,18 H36" stroke="#fff" stroke-width="10"/>
+                <path d="M18,0 V36 M0,18 H36" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
+          </button>
+          <button type="button" data-lang-toggle="ar" aria-label="التبديل إلى العربية" class="w-8 h-8 rounded-full opacity-55 hover:opacity-100 flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-5 h-5 rounded-full" viewBox="0 0 36 36" aria-hidden="true">
+              <clipPath id="eg-clip-drawer"><circle cx="18" cy="18" r="18"/></clipPath>
+              <g clip-path="url(#eg-clip-drawer)">
+                <rect width="36" height="12" y="0" fill="#CE1126"/>
+                <rect width="36" height="12" y="12" fill="#FFFFFF"/>
+                <rect width="36" height="12" y="24" fill="#000000"/>
+                <circle cx="18" cy="18" r="3" fill="#C09300"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          data-close-menu
+          aria-label="Close navigation menu"
+          class="w-11 h-11 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white shadow-lg flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Numbered Page Links (01..06) -->
+    <div class="max-w-7xl w-full mx-auto my-auto py-8">
+      <ul class="space-y-2.5 sm:space-y-3 font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase">
+        <li class="flex items-baseline gap-5">
+          <span class="font-mono-label text-xs font-medium text-[#94A3B8] w-6">01</span>
+          <a href="#top" data-close-menu class="text-[#6D28D9] hover:translate-x-2 transition-transform">HOME</a>
+        </li>
+        <li class="flex items-baseline gap-5">
+          <span class="font-mono-label text-xs font-medium text-[#94A3B8] w-6">02</span>
+          <a href="#about" data-close-menu data-i18n="nav_about" class="text-[#111827] hover:text-[#6D28D9] hover:translate-x-2 transition-all">ABOUT</a>
+        </li>
+        <li class="flex items-baseline gap-5">
+          <span class="font-mono-label text-xs font-medium text-[#94A3B8] w-6">03</span>
+          <a href="#experience" data-close-menu data-i18n="nav_experience" class="text-[#111827] hover:text-[#6D28D9] hover:translate-x-2 transition-all">EXPERIENCE</a>
+        </li>
+        <li class="flex items-baseline gap-5">
+          <span class="font-mono-label text-xs font-medium text-[#94A3B8] w-6">04</span>
+          <a href="#projects" data-close-menu data-i18n="nav_work" class="text-[#111827] hover:text-[#6D28D9] hover:translate-x-2 transition-all">WORK</a>
+        </li>
+        <li class="flex items-baseline gap-5">
+          <span class="font-mono-label text-xs font-medium text-[#94A3B8] w-6">05</span>
+          <a href="#skills" data-close-menu data-i18n="nav_skills" class="text-[#111827] hover:text-[#6D28D9] hover:translate-x-2 transition-all">SKILLS</a>
+        </li>
+        <li class="flex items-baseline gap-5">
+          <span class="font-mono-label text-xs font-medium text-[#94A3B8] w-6">06</span>
+          <a href="#contact" data-close-menu data-i18n="nav_contact" class="text-[#111827] hover:text-[#6D28D9] hover:translate-x-2 transition-all">CONTACT</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bottom Quick Connect -->
+    <div class="max-w-7xl w-full mx-auto pt-4 border-t border-[#E2E8F0] text-xs text-[#64748B] flex flex-wrap items-center justify-between gap-4">
+      <span>Remon Zarif Nassif · Flutter Developer</span>
+      <div class="flex flex-wrap items-center gap-4 font-medium">
+        <a href="https://wa.me/201559144876" target="_blank" rel="noopener noreferrer" class="hover:text-[#6D28D9]">WhatsApp ↗</a>
+        <a href="https://khamsat.com/user/remon132004" target="_blank" rel="noopener noreferrer" class="hover:text-[#6D28D9]">Khamsat ↗</a>
+        <a href="https://linkedin.com/in/remonzarif" target="_blank" rel="noopener noreferrer" class="hover:text-[#6D28D9]">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-xl opacity-0 translate-y-3 pointer-events-none transition-all duration-200"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
+    <span id="copy-toast-text">Copied</span>
+  </div>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="./scripts/main.js?v=7" defer></script>
+</body>
+</html>

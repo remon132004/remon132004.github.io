@@ -1,0 +1,27 @@
+/* Studio Design Tokens - Inspired by Editorial/Figma Canvas & UI/UX Pro Max */
+
+:root {
+  --color-bg-canvas: #F9F8FC;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-lilac: #EDE9FE;
+  --color-bg-lilac-soft: #F5F3FF;
+
+  --color-primary: #6D28D9;
+  --color-primary-dark: #4C1D95;
+  --color-primary-bright: #7C3AED;
+  --color-accent-indigo: #4F46E5;
+  --color-accent-green: #16A34A;
+
+  --color-ink: #111827;
+  --color-ink-muted: #64748B;
+  --color-ink-subtle: #94A3B8;
+  --color-border: #E2E8F0;
+  --color-border-violet: #DDD6FE;
+
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "Plus Jakarta Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 24px;
+  --radius-hero: 32px;
+}

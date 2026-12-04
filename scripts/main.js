@@ -1,0 +1,544 @@
+// Studio Portfolio Interactions, Bilingual EN/AR, Word Reveal & GSAP Motion
+
+const translations = {
+  en: {
+    nav_about: "About",
+    nav_experience: "Experience",
+    nav_work: "Work",
+    nav_skills: "Skills",
+    nav_contact: "Contact",
+    hero_pill: "Remon Zarif • Flutter Developer",
+    hero_h1_1: "Build Mobile",
+    hero_h1_2: "Experiences",
+    hero_cta_work: "View My Work",
+    hero_cta_wa: "Chat on WhatsApp",
+    hero_stat_1_label: "Grad Project",
+    hero_stat_1_val: "A+ Grade",
+    hero_stat_2_label: "Based in Egypt",
+    hero_stat_2_val: "Flutter & CS/AI",
+    hero_trusted: "PROGRAMS & COMMUNITIES",
+    hero_avail: "Available for work",
+    hero_hi: "Hi, I’m ",
+    hero_sub: "I build scalable mobile apps for ",
+    hero_sub_hl: "Android, iOS & AI-powered products.",
+    disc_1: "Flutter & Dart Development",
+    disc_2: "Clean Architecture (Bloc / Cubit)",
+    disc_3: "Firebase & RESTful APIs",
+    hero_quote: "“Passionate about building reliable mobile solutions, clean architecture, and intuitive user interfaces.”",
+    about_tag: "01 — ABOUT ME",
+    about_headline: "I BUILD MOBILE APPS THAT RUN FAST, SCALE CLEANLY & SOLVE REAL PROBLEMS.",
+    about_copy: "Flutter Developer with a degree in Computer Science and Artificial Intelligence (Sadat City University, 2023–2026), specializing in building scalable, high-performance cross-platform mobile applications. Proficient in Flutter and Dart, with hands-on experience in state management (Bloc/Cubit, Provider), RESTful API integration, Firebase, and database management.",
+    stat_1_num: "A+",
+    stat_1_lbl: "Sayartii Grad Project",
+    stat_2_num: "4+",
+    stat_2_lbl: "Shipped Flutter Apps",
+    stat_3_num: "CS & AI",
+    stat_3_lbl: "Sadat City University",
+    about_cta_exp: "View Experience",
+    about_cta_copy: "Copy Email",
+    exp_tag: "02 — EXPERIENCE",
+    exp_headline: "EVERY BADGE I'VE WORN",
+    exp_sub: "Different teams & programs. Same passion.",
+    edu_title: "Bachelor of Computer Science & Artificial Intelligence",
+    edu_school: "Sadat City University · Menoufia, Egypt",
+    edu_grad: "Graduation Project: Sayartii",
+    work_tag: "03 — SELECTED WORK",
+    work_headline: "SELECTED WORK",
+    skills_tag: "04 — CAPABILITIES",
+    skills_headline: "SKILLS & TECH STACK",
+    footer_headline: "ALWAYS OPEN FOR WHAT'S NEXT.",
+    footer_pages: "PAGES",
+    footer_connect: "CONNECT",
+    footer_cta: "LET'S TALK",
+  },
+  ar: {
+    nav_about: "نبذة عني",
+    nav_experience: "الخبرات",
+    nav_work: "الأعمال",
+    nav_skills: "المهارات",
+    nav_contact: "تواصل",
+    hero_pill: "ريمون ظريف • مطور Flutter",
+    hero_h1_1: "بناء تجارب",
+    hero_h1_2: "تطبيقات الموبايل",
+    hero_cta_work: "استكشف أعمالي",
+    hero_cta_wa: "تواصل عبر واتساب",
+    hero_stat_1_label: "مشروع التخرج",
+    hero_stat_1_val: "تقدير A+",
+    hero_stat_2_label: "مصر · مدينة السادات",
+    hero_stat_2_val: "Flutter وذكاء اصطناعي",
+    hero_trusted: "برامج ومبادرات تدريبية",
+    hero_avail: "متاح للعمل",
+    hero_hi: "أهلاً، أنا ",
+    hero_sub: "أطوّر تطبيقات موبايل عالية الأداء لـ ",
+    hero_sub_hl: "Android و iOS وحلول الذكاء الاصطناعي.",
+    disc_1: "تطوير تطبيقات Flutter و Dart",
+    disc_2: "معمارية نظيفة (Bloc / Cubit)",
+    disc_3: "تكامل Firebase و RESTful APIs",
+    hero_quote: "«شغوف ببناء حلول موبايل موثوقة، كود نظيف قابل للتوسع، وواجهات مستخدم سلسة.»",
+    about_tag: "01 — نبذة عني",
+    about_headline: "أصمم وأطوّر تطبيقات موبايل سريعة، قابلة للتوسع، وتحل مشكلات حقيقية.",
+    about_copy: "مطور Flutter خريج علوم الحاسب والذكاء الاصطناعي (جامعة مدينة السادات 2023–2026)، متخصص في بناء تطبيقات موبايل متعددة المنصات عالية الأداء باستخدام Flutter و Dart، مع خبرة عملية في إدارة الحالة (Bloc/Cubit, Provider) وربط الـ RESTful APIs و Firebase وقواعد البيانات.",
+    stat_1_num: "A+",
+    stat_1_lbl: "مشروع التخرج Sayartii",
+    stat_2_num: "4+",
+    stat_2_lbl: "تطبيقات منجزة",
+    stat_3_num: "CS & AI",
+    stat_3_lbl: "جامعة مدينة السادات",
+    about_cta_exp: "عرض الخبرات",
+    about_cta_copy: "نسخ البريد",
+    exp_tag: "02 — الخبرات العملية",
+    exp_headline: "كل شارة ومسار تدريبي",
+    exp_sub: "فرق وبرامج مختلفة، ونفس الشغف.",
+    edu_title: "بكالوريوس علوم الحاسب والذكاء الاصطناعي",
+    edu_school: "جامعة مدينة السادات · المنوفية، مصر",
+    edu_grad: "مشروع التخرج: Sayartii",
+    work_tag: "03 — أبرز المشاريع",
+    work_headline: "أعمال مختارة",
+    skills_tag: "04 — المهارات والتقنيات",
+    skills_headline: "المهارات التقنية والأدوات",
+    footer_headline: "منفتح دائماً للفرص والمشاريع الجديدة.",
+    footer_pages: "الأقسام",
+    footer_connect: "تواصل معي",
+    footer_cta: "لنتحدث",
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let currentLang = "en";
+
+  // Word-by-word highlight builder for About Figma Frame
+  const aboutHeadlineEl = document.getElementById("about-typewriter");
+  let aboutLit = false;
+
+  function renderAboutWords(text, instantLit = false) {
+    if (!aboutHeadlineEl) return;
+    const words = text.split(" ");
+    aboutHeadlineEl.innerHTML = words
+      .map((w, idx) => {
+        const isAccent = idx >= words.length - 3;
+        return `<span class="word-span ${isAccent ? "is-accent" : ""} ${instantLit || prefersReducedMotion ? "is-lit" : ""}">${w}</span>`;
+      })
+      .join(" ");
+  }
+
+  function triggerWordReveal() {
+    if (!aboutHeadlineEl || prefersReducedMotion) return;
+    aboutLit = true;
+    const spans = aboutHeadlineEl.querySelectorAll(".word-span");
+    spans.forEach((sp, i) => {
+      setTimeout(() => sp.classList.add("is-lit"), i * 65);
+    });
+  }
+
+  renderAboutWords(translations.en.about_headline, false);
+
+  if (aboutHeadlineEl && !prefersReducedMotion) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !aboutLit) {
+            triggerWordReveal();
+            obs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(aboutHeadlineEl);
+  }
+
+  // 1. Language Toggle (EN / AR)
+  const langButtons = document.querySelectorAll("[data-lang-toggle]");
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const dict = translations[lang] || translations.en;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (el.id === "about-typewriter") {
+        renderAboutWords(dict.about_headline, aboutLit);
+        return;
+      }
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    langButtons.forEach((btn) => {
+      const btnLang = btn.getAttribute("data-lang-toggle");
+      if (btnLang === lang) {
+        btn.classList.add("bg-white", "shadow-sm", "opacity-100");
+        btn.classList.remove("opacity-55");
+      } else {
+        btn.classList.remove("bg-white", "shadow-sm", "opacity-100");
+        btn.classList.add("opacity-55");
+      }
+    });
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetLang = btn.getAttribute("data-lang-toggle");
+      if (targetLang) applyLanguage(targetLang);
+    });
+  });
+
+  // 2. Floating Pill Navbar on Scroll + Active Section Scroll-Spy
+  const floatingNav = document.getElementById("floating-nav");
+  const navLinks = document.querySelectorAll("[data-nav-target]");
+  const trackedIds = ["top", "about", "experience", "projects", "skills", "contact"];
+
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute("data-nav-target") === id;
+      if (isMatch) {
+        link.classList.add("bg-[#EDE9FE]", "text-[#6D28D9]", "font-semibold");
+      } else {
+        link.classList.remove("bg-[#EDE9FE]", "text-[#6D28D9]", "font-semibold");
+      }
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const target = link.getAttribute("data-nav-target");
+      if (target) setActiveNav(target);
+    });
+  });
+
+  if (floatingNav) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 420) {
+        floatingNav.classList.remove("opacity-0", "-translate-y-4", "pointer-events-none");
+        floatingNav.classList.add("opacity-100", "translate-y-0");
+      } else {
+        floatingNav.classList.add("opacity-0", "-translate-y-4", "pointer-events-none");
+        floatingNav.classList.remove("opacity-100", "translate-y-0");
+      }
+
+      // Scroll-spy active section
+      const scrollPos = window.scrollY + 180;
+      let currentId = "top";
+      for (const id of trackedIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentId = id;
+        }
+      }
+      // If scrolled near bottom of page, highlight contact
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+        currentId = "contact";
+      }
+      setActiveNav(currentId);
+    }, { passive: true });
+  }
+
+  // 3. Studio Full-Screen Menu Drawer (opens on all viewports)
+  const menuDrawer = document.getElementById("studio-menu-drawer");
+  const openMenuBtns = document.querySelectorAll("[data-open-menu]");
+  const closeMenuBtns = document.querySelectorAll("[data-close-menu]");
+
+  function openDrawer() {
+    if (!menuDrawer) return;
+    menuDrawer.classList.remove("opacity-0", "pointer-events-none");
+    menuDrawer.classList.add("opacity-100");
+    openMenuBtns.forEach((b) => b.setAttribute("aria-expanded", "true"));
+  }
+
+  function closeDrawer() {
+    if (!menuDrawer) return;
+    menuDrawer.classList.add("opacity-0", "pointer-events-none");
+    menuDrawer.classList.remove("opacity-100");
+    openMenuBtns.forEach((b) => b.setAttribute("aria-expanded", "false"));
+  }
+
+  openMenuBtns.forEach((btn) => btn.addEventListener("click", openDrawer));
+  closeMenuBtns.forEach((btn) => btn.addEventListener("click", closeDrawer));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDrawer();
+  });
+
+  // 4. Copy to Clipboard + Toast
+  const toast = document.getElementById("copy-toast");
+  const toastText = document.getElementById("copy-toast-text");
+  let toastTimer;
+
+  function showToast(msg) {
+    if (!toast || !toastText) return;
+    toastText.textContent = msg;
+    toast.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+    toast.classList.add("opacity-100", "translate-y-0");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+      toast.classList.remove("opacity-100", "translate-y-0");
+    }, 2400);
+  }
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const val = btn.getAttribute("data-copy");
+      const label = btn.getAttribute("data-copy-label") || "Value";
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast(currentLang === "ar" ? `تم نسخ ${label}` : `${label} copied to clipboard`);
+      } catch {
+        showToast(val);
+      }
+    });
+  });
+
+  // 5. Project Category Filter
+  const filterBtns = document.querySelectorAll("[data-filter]");
+  const workCards = document.querySelectorAll("[data-category]");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-pressed", String(active));
+        if (active) {
+          b.classList.add("bg-[#6D28D9]", "text-white", "border-[#6D28D9]");
+          b.classList.remove("bg-white", "text-[#64748B]", "border-[#E2E8F0]");
+        } else {
+          b.classList.remove("bg-[#6D28D9]", "text-white", "border-[#6D28D9]");
+          b.classList.add("bg-white", "text-[#64748B]", "border-[#E2E8F0]");
+        }
+      });
+
+      workCards.forEach((card) => {
+        const cats = (card.getAttribute("data-category") || "").split(" ");
+        card.classList.toggle("hidden", filter !== "all" && !cats.includes(filter));
+      });
+    });
+  });
+
+  // 6. LIST | GRID View Toggle
+  const viewBtns = document.querySelectorAll("[data-view-mode]");
+  const workContainer = document.getElementById("work-container");
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-view-mode");
+      if (!workContainer) return;
+
+      viewBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-pressed", String(active));
+        if (active) {
+          b.classList.add("bg-[#6D28D9]", "text-white");
+          b.classList.remove("text-[#64748B]");
+        } else {
+          b.classList.remove("bg-[#6D28D9]", "text-white");
+          b.classList.add("text-[#64748B]");
+        }
+      });
+
+      if (mode === "list") {
+        workContainer.classList.remove("md:grid-cols-2");
+        workContainer.classList.add("grid-cols-1");
+        workCards.forEach((c) => c.classList.add("md:flex-row", "md:items-center"));
+      } else {
+        workContainer.classList.add("md:grid-cols-2");
+        workCards.forEach((c) => c.classList.remove("md:flex-row", "md:items-center"));
+      }
+    });
+  });
+
+  // 7. Exact Studio Opening / Refresh Animation (Always plays on load & refresh)
+  const preloader = document.getElementById("page-preloader");
+  const preloaderCount = document.getElementById("preloader-count");
+  const preloaderWords = document.querySelectorAll("#preloader-words li");
+
+  function prepareHeroLayers() {
+    const hide = (sel, tx = 0, ty = 20, sc = 1) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`;
+        el.style.transition = "none";
+      });
+    };
+    hide(".hero-shell", 0, 0, 0.97);
+    hide(".hero-white-card", 28, 0, 1);
+    hide(".hero-cutout-anim", 0, 44, 0.96);
+    hide(".hero-stagger", 0, 18, 1);
+    hide(".hero-card-pop", 0, 22, 0.9);
+    hide(".tool-pop", 0, 12, 0.35);
+  }
+
+  function revealEl(el, delayMs, durationMs = 520, easing = "cubic-bezier(0.22, 1, 0.36, 1)") {
+    setTimeout(() => {
+      el.style.transition = `opacity ${durationMs}ms ${easing}, transform ${durationMs}ms ${easing}`;
+      el.style.opacity = "1";
+      el.style.transform = "translate3d(0, 0, 0) scale(1)";
+    }, delayMs);
+  }
+
+  function runHeroEntrance() {
+    let t = 0;
+
+    document.querySelectorAll(".hero-shell").forEach((el) => revealEl(el, t, 480));
+    t += 220;
+
+    document.querySelectorAll(".hero-white-card").forEach((el) => revealEl(el, t, 480));
+    t += 220;
+
+    document.querySelectorAll(".hero-cutout-anim").forEach((el) => revealEl(el, t, 580));
+    t += 200;
+
+    document.querySelectorAll(".hero-stagger").forEach((el, idx) => {
+      revealEl(el, t + idx * 120, 440);
+    });
+    t += 420;
+
+    document.querySelectorAll(".hero-card-pop").forEach((el, idx) => {
+      revealEl(el, t + idx * 160, 480, "cubic-bezier(0.34, 1.56, 0.64, 1)");
+    });
+    t += 260;
+
+    document.querySelectorAll(".tool-pop").forEach((el, idx) => {
+      revealEl(el, t + idx * 120, 440, "cubic-bezier(0.34, 1.56, 0.64, 1)");
+    });
+  }
+
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  prepareHeroLayers();
+
+  const hasVisited = sessionStorage.getItem("rz_visited") === "1";
+
+  if (!hasVisited && preloader && preloaderCount) {
+    sessionStorage.setItem("rz_visited", "1");
+    const durationMs = 2200;
+    const startTime = performance.now();
+
+    function tickCounter(now) {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      const val = Math.round(eased * 100);
+      preloaderCount.textContent = String(val);
+
+      const activeIdx = Math.min(3, Math.floor(val / 26));
+      preloaderWords.forEach((li, i) => {
+        li.classList.toggle("text-white", i <= activeIdx);
+      });
+
+      if (progress < 1) {
+        requestAnimationFrame(tickCounter);
+      } else {
+        preloader.style.transition = "transform 750ms cubic-bezier(0.77, 0, 0.175, 1)";
+        preloader.style.transform = "translateY(-100%)";
+        setTimeout(() => {
+          runHeroEntrance();
+        }, 220);
+        setTimeout(() => {
+          preloader.style.display = "none";
+        }, 800);
+      }
+    }
+
+    requestAnimationFrame(tickCounter);
+  } else {
+    // On refresh: skip 0->100% preloader and build Hero element-by-element
+    if (preloader) preloader.style.display = "none";
+    requestAnimationFrame(() => {
+      runHeroEntrance();
+    });
+  }
+
+  // 8. Scroll Progress Bar + Native Staggered Scroll-Reveal (zero external dependency)
+  const scrollProgress = document.getElementById("scroll-progress");
+  window.addEventListener("scroll", () => {
+    if (!scrollProgress) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+    scrollProgress.style.width = `${pct}%`;
+  }, { passive: true });
+
+  const revealTargets = document.querySelectorAll(".stagger-section .grid-item");
+  revealTargets.forEach((el) => el.classList.add("reveal-ready"));
+
+  if ("IntersectionObserver" in window) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const parent = entry.target.closest(".stagger-section");
+            const siblings = parent ? Array.from(parent.querySelectorAll(".grid-item")) : [entry.target];
+            const idx = Math.max(0, siblings.indexOf(entry.target));
+            setTimeout(() => {
+              entry.target.classList.add("is-visible");
+            }, idx * 75);
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealTargets.forEach((el) => revealObs.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // 9. Mouse-Move Animations: Hero/Footer Spotlight + 3D Card Tilt + Tool Icon Magnetism
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".hero-gradient").forEach((panel) => {
+      panel.addEventListener("mousemove", (e) => {
+        const rect = panel.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        panel.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        panel.style.setProperty("--my", `${y.toFixed(1)}%`);
+      });
+    });
+
+    // Subtle 3D tilt on Work Cards
+    document.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // Magnetic micro-pull on circular tool badges
+    document.querySelectorAll(".tool-pop").forEach((badge) => {
+      badge.addEventListener("mousemove", (e) => {
+        const r = badge.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.25;
+        badge.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.08)`;
+      });
+      badge.addEventListener("mouseleave", () => {
+        badge.style.transform = "";
+      });
+    });
+  }
+
+  // 10. Tactile Click Ripple on Buttons & Pill Links
+  document.querySelectorAll("button, a.rounded-full, a.rounded-2xl").forEach((el) => {
+    el.classList.add("ripple-host");
+    el.addEventListener("click", (e) => {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      el.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
+    });
+  });
+});
