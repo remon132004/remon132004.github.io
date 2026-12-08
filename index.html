@@ -200,20 +200,20 @@
                 <span data-i18n="hero_h1_2" class="block text-[#E9D5FF]">Experiences</span>
               </h1>
 
-              <!-- CTAs + Floating White Stat Cards (kept cleanly left of portrait) -->
-              <div class="hero-stagger grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch pt-2 lg:max-w-[445px]">
-                <div class="sm:col-span-5 flex flex-col gap-3">
+              <!-- CTAs + Floating White Stat Cards (2-col compact on mobile) -->
+              <div class="hero-stagger grid grid-cols-2 sm:grid-cols-12 gap-2.5 sm:gap-3 items-stretch pt-1 lg:max-w-[445px]">
+                <div class="col-span-2 sm:col-span-5 grid grid-cols-2 sm:flex sm:flex-col gap-2.5 sm:gap-3">
                   <a
                     href="#projects"
-                    class="flex items-center justify-between px-5 py-3.5 rounded-full bg-white text-[#111827] font-semibold text-sm shadow-lg hover:bg-[#F5F3FF] transition-colors cursor-pointer"
+                    class="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white text-[#111827] font-semibold text-xs sm:text-sm shadow-lg hover:bg-[#F5F3FF] transition-colors cursor-pointer"
                   >
-                    <span class="inline-flex items-center gap-2">
-                      <svg class="w-4 h-4 text-[#6D28D9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1.5 sm:gap-2">
+                      <svg class="w-4 h-4 text-[#6D28D9] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                       </svg>
                       <span data-i18n="hero_cta_work">View My Work</span>
                     </span>
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -223,19 +223,19 @@
                     href="https://wa.me/201559144876"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/35 bg-white/10 text-white font-medium text-sm hover:bg-white/20 transition-colors cursor-pointer"
+                    class="flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-3 rounded-full border border-white/35 bg-white/10 text-white font-medium text-xs sm:text-sm hover:bg-white/20 transition-colors cursor-pointer"
                   >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
                     </svg>
-                    <span data-i18n="hero_cta_wa">Chat on WhatsApp</span>
+                    <span data-i18n="hero_cta_wa">WhatsApp</span>
                   </a>
                 </div>
 
                 <!-- Floating Stat Card 1 -->
-                <div class="hero-card-pop sm:col-span-3 bg-[#F5F3FF]/95 backdrop-blur-md text-[#111827] rounded-2xl p-4 shadow-xl flex flex-col justify-between">
-                  <span class="inline-flex items-center justify-center w-9 h-9 transition-transform duration-200 hover:scale-110 hover:-rotate-6">
-                    <svg class="w-8 h-8 text-[#6D28D9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <div class="hero-card-pop col-span-1 sm:col-span-3 bg-[#F5F3FF]/95 backdrop-blur-md text-[#111827] rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
+                  <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-200 hover:scale-110 hover:-rotate-6">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#6D28D9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <rect x="3" y="4" width="18" height="17" rx="3.5" fill="currentColor"></rect>
                       <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
                       <polygon points="12 8.5 13.4 11.4 16.6 11.8 14.3 14 14.9 17.2 12 15.6 9.1 17.2 9.7 14 7.4 11.8 10.6 11.4" fill="#FFFFFF"></polygon>
@@ -243,20 +243,20 @@
                   </span>
                   <div class="mt-2">
                     <p data-i18n="hero_stat_1_label" class="text-[11px] text-[#64748B] font-medium">Grad Project</p>
-                    <p data-i18n="hero_stat_1_val" class="font-display text-xl font-bold text-[#111827]">A+ Grade</p>
+                    <p data-i18n="hero_stat_1_val" class="font-display text-lg sm:text-xl font-bold text-[#111827]">A+ Grade</p>
                   </div>
                 </div>
 
                 <!-- Floating Stat Card 2 -->
-                <div class="hero-card-pop sm:col-span-4 bg-[#F5F3FF]/95 backdrop-blur-md text-[#111827] rounded-2xl p-4 shadow-xl flex flex-col justify-between">
-                  <span class="inline-flex items-center gap-2 text-[11px] font-medium text-[#64748B]">
-                    <svg class="w-7 h-7 text-[#6D28D9] transition-transform duration-200 hover:scale-110 hover:-rotate-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <div class="hero-card-pop col-span-1 sm:col-span-4 bg-[#F5F3FF]/95 backdrop-blur-md text-[#111827] rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#6D28D9] transition-transform duration-200 hover:scale-110 hover:-rotate-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path>
                     </svg>
                     <span data-i18n="hero_stat_2_label">Based in Egypt</span>
                   </span>
                   <div class="mt-2">
-                    <p data-i18n="hero_stat_2_val" class="font-display text-lg font-bold text-[#6D28D9] leading-tight">Flutter &amp; CS/AI</p>
+                    <p data-i18n="hero_stat_2_val" class="font-display text-base sm:text-lg font-bold text-[#6D28D9] leading-tight">Flutter &amp; CS/AI</p>
                     <p class="text-[11px] text-[#64748B] mt-0.5">Sadat City, Menoufia</p>
                   </div>
                 </div>
@@ -516,7 +516,7 @@
     </section>
 
     <!-- ==================== 01. ABOUT (WORD-BY-WORD REVEAL IN SELECTION FRAME) ==================== -->
-    <section id="about" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-24">
+    <section id="about" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-22">
       <p data-i18n="about_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-10">
         01 — ABOUT ME
       </p>
@@ -537,18 +537,18 @@
         Flutter Developer with a degree in Computer Science and Artificial Intelligence (Sadat City University, 2023–2026), specializing in building scalable, high-performance cross-platform mobile applications. Proficient in Flutter and Dart, with hands-on experience in state management (Bloc/Cubit, Provider), RESTful API integration, Firebase, and database management.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5">
-          <p data-i18n="stat_1_num" class="font-display text-3xl font-bold text-[#6D28D9]">A+</p>
-          <p data-i18n="stat_1_lbl" class="text-sm text-[#64748B] mt-1">Sayartii Grad Project</p>
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5">
+          <p data-i18n="stat_1_num" class="font-display text-2xl sm:text-3xl font-bold text-[#6D28D9]">A+</p>
+          <p data-i18n="stat_1_lbl" class="text-[11px] sm:text-sm text-[#64748B] mt-1 leading-tight">Sayartii Grad Project</p>
         </div>
-        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5">
-          <p data-i18n="stat_2_num" class="font-display text-3xl font-bold text-[#111827]">4+</p>
-          <p data-i18n="stat_2_lbl" class="text-sm text-[#64748B] mt-1">Shipped Flutter Apps</p>
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5">
+          <p data-i18n="stat_2_num" class="font-display text-2xl sm:text-3xl font-bold text-[#111827]">4+</p>
+          <p data-i18n="stat_2_lbl" class="text-[11px] sm:text-sm text-[#64748B] mt-1 leading-tight">Shipped Flutter Apps</p>
         </div>
-        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5">
-          <p data-i18n="stat_3_num" class="font-display text-3xl font-bold text-[#111827]">CS &amp; AI</p>
-          <p data-i18n="stat_3_lbl" class="text-sm text-[#64748B] mt-1">Sadat City University</p>
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5">
+          <p data-i18n="stat_3_num" class="font-display text-xl sm:text-3xl font-bold text-[#111827]">CS &amp; AI</p>
+          <p data-i18n="stat_3_lbl" class="text-[11px] sm:text-sm text-[#64748B] mt-1 leading-tight">Sadat City University</p>
         </div>
       </div>
 
@@ -615,7 +615,7 @@
     </section>
 
     <!-- ==================== 02. EXPERIENCE (HANGING LANYARDS WITH STRAPS & RAIL) ==================== -->
-    <section id="experience" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-24 relative">
+    <section id="experience" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-22 relative">
       <!-- Watermark Typography -->
       <div class="hidden md:block absolute inset-x-0 top-36 text-center pointer-events-none select-none overflow-hidden">
         <span class="font-display font-bold text-[120px] lg:text-[160px] tracking-tight text-[#6D28D9]/[0.04] uppercase leading-none">
@@ -777,7 +777,7 @@
     </section>
 
     <!-- ==================== 03. SELECTED WORK (TILTED MOCKUPS + LIST|GRID) ==================== -->
-    <section id="projects" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
+    <section id="projects" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <p data-i18n="work_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
@@ -911,7 +911,7 @@
     </section>
 
     <!-- ==================== 04. SKILLS & TECH STACK ==================== -->
-    <section id="skills" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
+    <section id="skills" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-20">
       <div class="mb-10">
         <p data-i18n="skills_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-2">
           04 — CAPABILITIES
@@ -1011,12 +1011,12 @@
           <div class="hidden lg:block lg:col-span-3"></div>
         </div>
 
-        <!-- 3-Column Middle: PAGES | PORTRAIT | FOLLOW ME -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-10">
+        <!-- 3-Column Middle: PAGES | PORTRAIT | FOLLOW ME (side-by-side Pages & Follow on mobile) -->
+        <div class="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 items-end relative z-10">
           <!-- Left: PAGES -->
-          <div class="lg:col-span-4 pb-10 space-y-4 lg:ps-8">
+          <div class="col-span-1 lg:col-span-4 pb-4 lg:pb-10 space-y-3 sm:space-y-4 lg:ps-8">
             <p data-i18n="footer_pages" class="font-mono-label text-[11px] uppercase tracking-widest text-[#C4B5FD]">PAGES</p>
-            <ul class="space-y-1.5 font-display font-bold text-2xl sm:text-3xl tracking-tight uppercase">
+            <ul class="space-y-1 sm:space-y-1.5 font-display font-bold text-lg sm:text-3xl tracking-tight uppercase">
               <li>
                 <a href="#top" class="inline-flex items-center gap-2.5 text-white">
                   <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
@@ -1031,11 +1031,11 @@
           </div>
 
           <!-- Center: Cutout Portrait anchored to bottom + LET'S TALK Pill -->
-          <div class="lg:col-span-4 flex flex-col items-center justify-end relative">
+          <div class="col-span-2 order-3 lg:order-2 lg:col-span-4 flex flex-col items-center justify-end relative">
             <img
               src="./assets/remon-cutout.png"
               alt="Remon Zarif Nassif"
-              class="cutout-portrait h-64 sm:h-72 lg:h-80 w-auto object-contain relative z-20"
+              class="cutout-portrait h-56 sm:h-72 lg:h-80 w-auto object-contain relative z-20"
             />
             <a
               href="mailto:remon132004@gmail.com"
@@ -1047,7 +1047,7 @@
           </div>
 
           <!-- Right: FOLLOW ME (with Official Khamsat Icon + WhatsApp + LinkedIn + Email + Phone) -->
-          <div class="lg:col-span-4 pb-10 space-y-3 lg:pe-6">
+          <div class="col-span-1 order-2 lg:order-3 lg:col-span-4 pb-4 lg:pb-10 space-y-3 lg:pe-6">
             <p data-i18n="footer_connect" class="font-mono-label text-[11px] uppercase tracking-widest text-[#C4B5FD]">FOLLOW ME</p>
             <div class="space-y-2.5">
               <!-- WhatsApp -->
