@@ -158,8 +158,8 @@
 
   <main id="main-content" class="pb-8">
     <!-- ==================== HERO SPLIT BENTO + OVERLAPPING CUTOUT ==================== -->
-    <section id="top" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-3 sm:pt-4">
-      <div class="hero-shell hero-gradient rounded-[30px] sm:rounded-[38px] p-5 sm:p-8 lg:p-11 relative overflow-hidden shadow-2xl min-h-[700px] flex flex-col justify-between">
+    <section id="top" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-2 sm:pt-4">
+      <div class="hero-shell hero-gradient rounded-[24px] sm:rounded-[38px] p-3.5 sm:p-8 lg:p-11 relative overflow-hidden shadow-2xl min-h-0 lg:min-h-[700px] flex flex-col justify-between">
         <!-- Concentric decorative wave rings -->
         <div class="absolute -top-28 left-[32%] w-[440px] h-[440px] rounded-full border-[28px] border-white/[0.06] pointer-events-none"></div>
         <div class="absolute -top-10 left-[37%] w-[280px] h-[280px] rounded-full border border-white/10 pointer-events-none"></div>
@@ -263,12 +263,12 @@
               </div>
             </div>
 
-            <!-- Mobile-only Cutout (no frame) -->
-            <div class="lg:hidden flex justify-center -mb-6 pt-2">
+            <!-- Mobile-only Cutout (compact, no frame) -->
+            <div class="lg:hidden flex justify-center -mb-5 pt-1">
               <img
                 src="./assets/remon-cutout.png"
                 alt="Remon Zarif Nassif"
-                class="hero-cutout-anim cutout-portrait h-52 w-auto object-contain"
+                class="hero-cutout-anim cutout-portrait h-40 w-auto object-contain"
               />
             </div>
 
@@ -465,10 +465,10 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3.5">
+                <div class="flex items-center justify-between sm:justify-start gap-2 sm:gap-3.5">
                   <!-- Flutter (Official) -->
-                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Flutter">
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <span class="tool-pop w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105 shrink-0" title="Flutter">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357L14.314 0zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" fill="#47C5FB"/>
                       <path d="M14.328 24l-6.471-6.47 3.68-3.68 6.47 6.47L14.328 24z" fill="#00569E"/>
                       <path d="M11.537 13.85l-3.68 3.68 3.68 3.68 3.68-3.68-3.68-3.68z" fill="#00B5F8"/>
@@ -476,8 +476,8 @@
                   </span>
 
                   <!-- Dart (Official) -->
-                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Dart">
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <span class="tool-pop w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105 shrink-0" title="Dart">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5.5 5.5L2 9v8.5l3.5 3.5H14l3.5-3.5L5.5 5.5z" fill="#00D2B8"/>
                       <path d="M5.5 5.5H14l7.5 7.5v5.5H18l-12.5-13z" fill="#0081C6"/>
                       <path d="M5.5 5.5l12.5 13H9.5L5.5 14.5v-9z" fill="#00A8E8"/>
@@ -486,8 +486,8 @@
                   </span>
 
                   <!-- Firebase (Official) -->
-                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Firebase">
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <span class="tool-pop w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105 shrink-0" title="Firebase">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M4.5 19.2L7.3 2.5c.1-.6.9-.7 1.2-.2l3 5.6-7 11.3z" fill="#FFA000"/>
                       <path d="M4.5 19.2l9.7-9.6 2.9 5.5-12.6 4.1z" fill="#F57C00"/>
                       <path d="M19.5 19.2l-2.3-13.9c-.1-.5-.8-.7-1.1-.3L4.5 19.2l7.2 4c.4.2.9.2 1.3 0l6.5-4z" fill="#FFCA28"/>
@@ -495,15 +495,15 @@
                   </span>
 
                   <!-- Git (Official) -->
-                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="Git">
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <span class="tool-pop w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105 shrink-0" title="Git">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M22.6 11.1L12.9 1.4c-.5-.5-1.3-.5-1.8 0L9.1 3.4l2.5 2.5c.6-.2 1.3-.1 1.7.4.5.5.6 1.2.4 1.8l2.4 2.4c.6-.2 1.3-.1 1.7.4.7.7.7 1.8 0 2.5s-1.8.7-2.5 0c-.5-.5-.6-1.2-.4-1.8l-2.2-2.2v5.9c.2.1.3.2.5.4.7.7.7 1.8 0 2.5s-1.8.7-2.5 0-.7-1.8 0-2.5c.2-.2.4-.3.7-.4V9.3c-.3-.1-.5-.2-.7-.4-.5-.5-.6-1.2-.4-1.8L7.8 4.7 1.4 11.1c-.5.5-.5 1.3 0 1.8l9.7 9.7c.5.5 1.3.5 1.8 0l9.7-9.7c.5-.5.5-1.3 0-1.8z" fill="#F05032"/>
                     </svg>
                   </span>
 
                   <!-- VS Code (Official) -->
-                  <span class="tool-pop w-16 h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105" title="VS Code">
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <span class="tool-pop w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(109,40,217,0.22)] flex items-center justify-center transition-transform hover:scale-105 shrink-0" title="VS Code">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M17.5 2L7.7 11l-4.2-3.2L2 8.7l3.8 3.3L2 15.3l1.5.9L7.7 13l9.8 9 4.5-2.1V4.1L17.5 2zm0 4.6v10.8L11 12l6.5-5.4z" fill="#007ACC"/>
                     </svg>
                   </span>
@@ -970,17 +970,17 @@
         </div>
       </div>
 
-      <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-5 mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-mono-label font-bold text-[#6D28D9] mr-1">SOFT SKILLS:</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Problem Solving</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Research</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Communication</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Teamwork</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Adaptability</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Time Management</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Attention to Detail</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF]">Self-Motivation</span>
+      <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+        <div class="no-scrollbar flex overflow-x-auto sm:flex-wrap items-center gap-2 text-xs whitespace-nowrap pb-1 sm:pb-0">
+          <span class="font-mono-label font-bold text-[#6D28D9] mr-1 shrink-0">SOFT SKILLS:</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Problem Solving</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Research</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Communication</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Teamwork</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Adaptability</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Time Management</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Attention to Detail</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Self-Motivation</span>
         </div>
 
         <div class="flex items-center gap-3 text-xs shrink-0">
@@ -992,17 +992,17 @@
 
     <!-- ==================== STUDIO PURPLE FOOTER (EXACT REFERENCE MATCH) ==================== -->
     <footer id="contact" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-12">
-      <div class="hero-gradient footer-tab rounded-[32px] px-6 sm:px-12 lg:px-14 pt-10 pb-0 text-white relative shadow-2xl">
+      <div class="hero-gradient footer-tab rounded-[28px] sm:rounded-[32px] px-5 sm:px-12 lg:px-14 pt-8 sm:pt-10 pb-0 text-white relative shadow-2xl">
         <!-- Top Row: Name + Centered Headline -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-6 mb-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-3 sm:gap-6 mb-6 sm:mb-10 relative z-10">
           <div class="lg:col-span-3">
-            <p class="font-display font-bold text-lg sm:text-xl leading-tight tracking-tight text-white uppercase">
-              REMON<br />ZARIF NASSIF
+            <p class="font-display font-bold text-sm sm:text-xl leading-tight tracking-tight text-white uppercase">
+              REMON <span class="sm:hidden">ZARIF</span><span class="hidden sm:inline"><br />ZARIF NASSIF</span>
             </p>
           </div>
 
           <div class="lg:col-span-6 text-center">
-            <h2 data-i18n="footer_headline" class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.02] tracking-tight uppercase">
+            <h2 data-i18n="footer_headline" class="font-display text-2xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-tight uppercase">
               <span class="block text-white">ALWAYS OPEN</span>
               <span class="block text-[#C4B5FD]">FOR WHAT’S NEXT.</span>
             </h2>
