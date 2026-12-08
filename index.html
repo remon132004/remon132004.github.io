@@ -21,8 +21,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Studio Design Tokens & Styles -->
-  <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=8" />
+  <link rel="stylesheet" href="./styles/main.css?v=8" />
 </head>
 <body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
   <!-- Top Scroll Progress Bar -->
@@ -121,6 +121,26 @@
           </svg>
         </button>
       </div>
+
+      <!-- Theme Toggle (Sun/Moon) -->
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle Dark Mode"
+        title="Toggle Dark / Light Mode"
+        class="w-10 h-10 rounded-full bg-[#efebf8] text-[#6D28D9] hover:scale-105 flex items-center justify-center transition-transform cursor-pointer"
+      >
+        <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="theme-icon-sun hidden w-4 h-4 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
 
       <button
         type="button"
@@ -334,6 +354,26 @@
                       </svg>
                     </button>
                   </div>
+
+                  <!-- Theme Toggle (Sun/Moon) -->
+                  <button
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Toggle Dark Mode"
+                    title="Toggle Dark / Light Mode"
+                    class="w-10 h-10 rounded-full bg-[#efebf8] text-[#6D28D9] hover:scale-105 flex items-center justify-center transition-transform cursor-pointer"
+                  >
+                    <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="theme-icon-sun hidden w-4 h-4 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                      <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                  </button>
 
                   <!-- Menu Circle (opens studio menu drawer on all viewports) -->
                   <button
@@ -1240,6 +1280,6 @@
   <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="./scripts/main.js?v=7" defer></script>
+  <script src="./scripts/main.js?v=8" defer></script>
 </body>
 </html>

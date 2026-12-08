@@ -303,6 +303,127 @@ button:focus-visible {
   box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #7C3AED;
 }
 
+/* ==================== UI/UX PRO MAX DARK MODE (Non-destructive [data-theme="dark"]) ==================== */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .canvas-grid {
+  background-color: #0F172A !important;
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+}
+
+/* Surfaces & Cards (#192134 from UI/UX Pro Max Dark Violet Palette) */
+html[data-theme="dark"] .hero-white-card,
+html[data-theme="dark"] #floating-nav,
+html[data-theme="dark"] .lanyard-card,
+html[data-theme="dark"] .work-card,
+html[data-theme="dark"] #about .bg-white,
+html[data-theme="dark"] #experience .bg-white,
+html[data-theme="dark"] #projects .bg-white,
+html[data-theme="dark"] #skills .bg-white {
+  background-color: #192134 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .hero-white-card .bg-\[\#F8FAFC\],
+html[data-theme="dark"] #experience .bg-\[\#F5F3FF\],
+html[data-theme="dark"] #projects .bg-\[\#EDE9FE\]\/60,
+html[data-theme="dark"] #projects .bg-\[\#F5F3FF\],
+html[data-theme="dark"] #skills .bg-\[\#F5F3FF\],
+html[data-theme="dark"] #skills .bg-\[\#F8FAFC\],
+html[data-theme="dark"] #skills .bg-\[\#F1F5F9\],
+html[data-theme="dark"] #projects .bg-\[\#F1F5F9\] {
+  background-color: #131936 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] .hero-white-card .bg-\[\#efebf8\],
+html[data-theme="dark"] #floating-nav .bg-\[\#efebf8\],
+html[data-theme="dark"] .hero-white-card .bg-\[\#F5F3FF\],
+html[data-theme="dark"] #studio-menu-drawer .bg-white {
+  background-color: #1E293B !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="dark"] .hero-white-card .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, #1E293B, #171939) !important;
+  border-color: rgba(167, 139, 250, 0.25) !important;
+}
+
+html[data-theme="dark"] .tool-pop {
+  background-color: #1E293B !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Text Contrast (>= 4.5:1 per UI/UX Pro Max) */
+html[data-theme="dark"] .text-\[\#111827\] {
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .text-\[\#475569\],
+html[data-theme="dark"] .text-\[\#334155\] {
+  color: #CBD5E1 !important;
+}
+
+html[data-theme="dark"] .text-\[\#64748B\] {
+  color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] .text-\[\#6D28D9\],
+html[data-theme="dark"] .text-\[\#5B21B6\] {
+  color: #A78BFA !important;
+}
+
+html[data-theme="dark"] .bg-\[\#EDE9FE\] {
+  background-color: rgba(124, 58, 237, 0.22) !important;
+  color: #C4B5FD !important;
+}
+
+/* Selection Frames & Word Reveal */
+html[data-theme="dark"] .selection-frame {
+  background: rgba(25, 33, 52, 0.85) !important;
+  border-color: #8B5CF6 !important;
+}
+
+html[data-theme="dark"] .word-span {
+  color: #475569;
+}
+html[data-theme="dark"] .word-span.is-lit {
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .word-span.is-lit.is-accent {
+  color: #A78BFA;
+}
+
+/* Watermark & Barcode */
+html[data-theme="dark"] .barcode-lines {
+  filter: invert(1) opacity(0.65);
+}
+
+/* Marquee Top Lavender Ribbon */
+html[data-theme="dark"] .bg-\[\#EDE9FE\].border-y {
+  background-color: #171939 !important;
+  border-color: rgba(167, 139, 250, 0.25) !important;
+}
+
+/* Menu Drawer */
+html[data-theme="dark"] #studio-menu-drawer {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible {
+  box-shadow: 0 0 0 2px #0F172A, 0 0 0 4px #A78BFA;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track,

@@ -107,6 +107,29 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let currentLang = "en";
 
+  // 0. Dark / Light Theme Toggle (UI/UX Pro Max Dark Violet Palette)
+  const themeBtns = document.querySelectorAll("[data-theme-toggle]");
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    localStorage.setItem("rz_theme", theme);
+    document.querySelectorAll(".theme-icon-moon").forEach((el) => el.classList.toggle("hidden", theme === "dark"));
+    document.querySelectorAll(".theme-icon-sun").forEach((el) => el.classList.toggle("hidden", theme !== "dark"));
+  }
+
+  const savedTheme = localStorage.getItem("rz_theme") || "light";
+  applyTheme(savedTheme);
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+  });
+
   // Word-by-word highlight builder for About Figma Frame
   const aboutHeadlineEl = document.getElementById("about-typewriter");
   let aboutLit = false;
