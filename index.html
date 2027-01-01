@@ -8,6 +8,19 @@
     name="description"
     content="Portfolio of Remon Zarif Nassif — Flutter Developer & CS/AI graduate specializing in scalable cross-platform mobile apps, Clean Architecture, Bloc/Cubit, and Firebase."
   />
+  <meta name="theme-color" content="#6D28D9" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236D28D9'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3ERZ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Preview (LinkedIn, WhatsApp, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://remonzarif.is-a.dev/" />
+  <meta property="og:title" content="Remon Zarif Nassif — Flutter Developer Portfolio" />
+  <meta property="og:description" content="Flutter Developer & CS/AI graduate specializing in scalable cross-platform mobile apps, Clean Architecture, Bloc/Cubit, and Firebase." />
+  <meta property="og:image" content="https://remonzarif.is-a.dev/assets/remon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Remon Zarif Nassif — Flutter Developer Portfolio" />
+  <meta name="twitter:description" content="Flutter Developer & CS/AI graduate specializing in scalable cross-platform mobile apps." />
+  <meta name="twitter:image" content="https://remonzarif.is-a.dev/assets/remon.jpg" />
 
   <!-- Google Fonts: Exact Match (Barlow Condensed, Plus Jakarta Sans, Caveat, JetBrains Mono & IBM Plex Sans Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,8 +34,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Studio Design Tokens & Styles -->
-  <link rel="stylesheet" href="./styles/tokens.css?v=21" />
-  <link rel="stylesheet" href="./styles/main.css?v=21" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=23" />
+  <link rel="stylesheet" href="./styles/main.css?v=23" />
 </head>
 <body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
   <!-- Top Scroll Progress Bar -->
@@ -522,7 +535,7 @@
     </section>
 
     <!-- ==================== 01. ABOUT (WORD-BY-WORD REVEAL IN SELECTION FRAME) ==================== -->
-    <section id="about" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-22">
+    <section id="about" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-24">
       <p data-i18n="about_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-10">
         01 — ABOUT ME
       </p>
@@ -631,7 +644,7 @@
     </section>
 
     <!-- ==================== 02. EXPERIENCE (HANGING LANYARDS WITH STRAPS & RAIL) ==================== -->
-    <section id="experience" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-22 relative">
+    <section id="experience" class="stagger-section max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-24 relative">
       <!-- Watermark Typography -->
       <div class="hidden md:block absolute inset-x-0 top-36 text-center pointer-events-none select-none overflow-hidden">
         <span class="font-display font-bold text-[120px] lg:text-[160px] tracking-tight text-[#6D28D9]/[0.04] uppercase leading-none">
@@ -660,10 +673,10 @@
       <div class="hidden lg:block h-2 bg-gradient-to-r from-transparent via-[#94A3B8]/60 to-transparent rounded-full"></div>
 
       <!-- Mobile Swipe Hint -->
-      <p class="sm:hidden text-center font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe badges →</p>
+      <p data-i18n="swipe_badges" class="sm:hidden text-center font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe badges →</p>
 
       <!-- 4 Hanging Lanyards (Staggered Heights + Striped Purple/Dark Straps & Matching Bars) -->
-      <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 relative z-10 items-start">
+      <div data-swipe-carousel class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 relative z-10 items-start">
         <!-- Badge 01: DEPI (Purple Strap + Purple Bar) -->
         <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto">
           <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
@@ -778,7 +791,7 @@
             <span data-i18n="edu_grad" class="font-display font-bold text-sm text-[#111827]">Graduation Project: Sayartii</span>
             <span class="font-mono-label text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#6D28D9] text-white">Grade: A+</span>
           </div>
-          <p class="text-xs text-[#475569] leading-relaxed">
+          <p data-i18n="edu_desc" class="text-xs text-[#475569] leading-relaxed">
             AI-powered system that predicts car faults from OBD diagnostic data using an AI model and displays live vehicle data in real time.
           </p>
         </div>
@@ -804,10 +817,10 @@
       </div>
 
       <!-- Mobile Swipe Hint -->
-      <p class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe services →</p>
+      <p data-i18n="swipe_services" class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe services →</p>
 
       <!-- 5 Official Khamsat Embed Cards (Live Price & Ratings, Themed #6D28D9) -->
-      <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
+      <div data-swipe-carousel class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
         <div class="grid-item snap-center shrink-0 w-[85vw] sm:w-auto bg-white border border-[#DDD6FE] rounded-3xl p-4 sm:p-5 shadow-sm">
           <div class="khamsat-embed" data-service="4214474" data-layout="card" data-theme="light" data-color="6D28D9" data-label="order">
             <a href="https://khamsat.com/buy/4214474">اطلب الخدمة على خمسات: اختبار تطبيقات Google Play اختبار مغلق</a>
@@ -860,22 +873,22 @@
         </div>
 
         <div class="inline-flex items-center bg-white border border-[#E2E8F0] rounded-full p-1 self-start md:self-auto">
-          <button type="button" data-view-mode="grid" aria-pressed="true" class="px-4 py-1.5 rounded-full text-xs font-mono-label font-semibold bg-[#6D28D9] text-white transition-colors cursor-pointer">GRID</button>
-          <button type="button" data-view-mode="list" aria-pressed="false" class="px-4 py-1.5 rounded-full text-xs font-mono-label font-semibold text-[#64748B] transition-colors cursor-pointer">LIST</button>
+          <button type="button" data-view-mode="grid" aria-pressed="true" data-i18n="view_grid" class="px-4 py-1.5 rounded-full text-xs font-mono-label font-semibold bg-[#6D28D9] text-white transition-colors cursor-pointer">GRID</button>
+          <button type="button" data-view-mode="list" aria-pressed="false" data-i18n="view_list" class="px-4 py-1.5 rounded-full text-xs font-mono-label font-semibold text-[#64748B] transition-colors cursor-pointer">LIST</button>
         </div>
       </div>
 
       <!-- Category Filter Tabs -->
       <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs font-semibold border bg-[#6D28D9] text-white border-[#6D28D9] transition-colors cursor-pointer">All <span class="opacity-75 ml-1">4</span></button>
-        <button type="button" data-filter="ai" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer">AI &amp; Mobile <span class="opacity-75 ml-1">1</span></button>
-        <button type="button" data-filter="api" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer">REST API <span class="opacity-75 ml-1">3</span></button>
-        <button type="button" data-filter="ui" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer">UI &amp; Utility <span class="opacity-75 ml-1">2</span></button>
+        <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs font-semibold border bg-[#6D28D9] text-white border-[#6D28D9] transition-colors cursor-pointer"><span data-i18n="filter_all">All</span> <span class="opacity-75 ml-1">4</span></button>
+        <button type="button" data-filter="ai" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer"><span data-i18n="filter_ai">AI &amp; Mobile</span> <span class="opacity-75 ml-1">1</span></button>
+        <button type="button" data-filter="api" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer"><span data-i18n="filter_api">REST API</span> <span class="opacity-75 ml-1">3</span></button>
+        <button type="button" data-filter="ui" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#6D28D9] transition-colors cursor-pointer"><span data-i18n="filter_ui">UI &amp; Utility</span> <span class="opacity-75 ml-1">2</span></button>
       </div>
 
-      <p class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe projects →</p>
+      <p data-i18n="swipe_projects" class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe projects →</p>
 
-      <div id="work-container" class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid md:grid-cols-2 sm:gap-6">
+      <div id="work-container" data-swipe-carousel class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid md:grid-cols-2 sm:gap-6">
         <!-- 01 Sayartii -->
         <article data-category="ai api" class="grid-item work-card snap-center shrink-0 w-[84vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden">
           <div class="rounded-2xl bg-[#EDE9FE]/60 p-5">
@@ -884,18 +897,19 @@
                 <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#E9D5FF]">01 · Graduation Project</span>
                 <h3 class="font-display text-2xl font-bold mt-1">Sayartii</h3>
               </div>
-              <span class="px-3 py-1 rounded-full bg-white text-[#6D28D9] font-mono-label text-xs font-bold">A+</span>
+              <button type="button" data-coming-soon="Sayartii" aria-label="Sayartii coming soon on Google Play" class="px-3 py-1 rounded-full bg-white text-[#6D28D9] font-mono-label text-xs font-bold hover:scale-105 transition-transform cursor-pointer">A+ ↗</button>
             </div>
           </div>
 
           <div class="space-y-3 flex-1">
-            <p class="text-base text-[#475569] leading-relaxed">
+            <p data-i18n="proj_1_desc" class="text-base text-[#475569] leading-relaxed">
               AI-powered app that predicts car faults using OBD diagnostic data and displays live vehicle data in real time. Graded A+.
             </p>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">AI Model</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">OBD Real-Time</span>
+              <span data-i18n="play_soon" class="ms-auto font-mono-label text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]">Google Play · Soon</span>
             </div>
           </div>
         </article>
@@ -908,18 +922,19 @@
                 <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#6D28D9]">02 · Digital Library</span>
                 <h3 class="font-display text-2xl font-bold mt-1">Bookly App</h3>
               </div>
-              <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs">↗</span>
+              <button type="button" data-coming-soon="Bookly App" aria-label="Bookly App coming soon on Google Play" class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs hover:scale-105 transition-transform cursor-pointer">↗</button>
             </div>
           </div>
 
           <div class="space-y-3 flex-1">
-            <p class="text-base text-[#475569] leading-relaxed">
+            <p data-i18n="proj_2_desc" class="text-base text-[#475569] leading-relaxed">
               Online bookstore app that works like a digital library, allowing users to browse and buy books online.
             </p>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">Dart</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">REST API</span>
+              <span data-i18n="play_soon" class="ms-auto font-mono-label text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]">Google Play · Soon</span>
             </div>
           </div>
         </article>
@@ -932,18 +947,19 @@
                 <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#6D28D9]">03 · Entertainment</span>
                 <h3 class="font-display text-2xl font-bold mt-1">Movie App</h3>
               </div>
-              <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs">↗</span>
+              <button type="button" data-coming-soon="Movie App" aria-label="Movie App coming soon on Google Play" class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs hover:scale-105 transition-transform cursor-pointer">↗</button>
             </div>
           </div>
 
           <div class="space-y-3 flex-1">
-            <p class="text-base text-[#475569] leading-relaxed">
+            <p data-i18n="proj_3_desc" class="text-base text-[#475569] leading-relaxed">
               App for browsing movies, fetching data from a REST API, and displaying categories and detailed info with smooth state management.
             </p>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">RESTful API</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">State Management</span>
+              <span data-i18n="play_soon" class="ms-auto font-mono-label text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]">Google Play · Soon</span>
             </div>
           </div>
         </article>
@@ -956,18 +972,19 @@
                 <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#6D28D9]">04 · Health Utility</span>
                 <h3 class="font-display text-2xl font-bold mt-1">BMI App</h3>
               </div>
-              <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs">↗</span>
+              <button type="button" data-coming-soon="BMI App" aria-label="BMI App coming soon on Google Play" class="w-9 h-9 rounded-full bg-[#6D28D9] text-white flex items-center justify-center font-mono-label text-xs hover:scale-105 transition-transform cursor-pointer">↗</button>
             </div>
           </div>
 
           <div class="space-y-3 flex-1">
-            <p class="text-base text-[#475569] leading-relaxed">
+            <p data-i18n="proj_4_desc" class="text-base text-[#475569] leading-relaxed">
               Body Mass Index calculator with a clean, responsive UI and instant results.
             </p>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-medium">Flutter</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">Responsive UI</span>
               <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#334155] text-xs font-medium">Custom Widgets</span>
+              <span data-i18n="play_soon" class="ms-auto font-mono-label text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]">Google Play · Soon</span>
             </div>
           </div>
         </article>
@@ -985,9 +1002,9 @@
         </h2>
       </div>
 
-      <p class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe skills →</p>
+      <p data-i18n="swipe_skills" class="sm:hidden font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe skills →</p>
 
-      <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+      <div data-swipe-carousel class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
         <div class="grid-item snap-center shrink-0 w-[82vw] sm:w-auto bg-white border border-[#E2E8F0] rounded-2xl p-5">
           <h3 class="font-mono-label text-xs font-bold uppercase text-[#6D28D9] mb-3">Mobile Development</h3>
           <div class="flex flex-wrap gap-1.5 text-xs">
@@ -1048,8 +1065,8 @@
         </div>
 
         <div class="flex items-center gap-3 text-xs shrink-0">
-          <span class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] font-semibold">Arabic: Native</span>
-          <span class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#334155] font-semibold">English: Very Good</span>
+          <span data-i18n="lang_ar" class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] font-semibold">Arabic: Native</span>
+          <span data-i18n="lang_en" class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#334155] font-semibold">English: Very Good</span>
         </div>
       </div>
     </section>
@@ -1345,6 +1362,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script async src="https://khamsat.com/embed.js"></script>
-  <script src="./scripts/main.js?v=22" defer></script>
+  <script src="./scripts/main.js?v=23" defer></script>
 </body>
 </html>

@@ -42,6 +42,24 @@ const translations = {
     edu_title: "Bachelor of Computer Science & Artificial Intelligence",
     edu_school: "Sadat City University · Menoufia, Egypt",
     edu_grad: "Graduation Project: Sayartii",
+    edu_desc: "AI-powered system that predicts car faults from OBD diagnostic data using an AI model and displays live vehicle data in real time.",
+    swipe_badges: "← Swipe badges →",
+    swipe_services: "← Swipe services →",
+    swipe_projects: "← Swipe projects →",
+    swipe_skills: "← Swipe skills →",
+    view_grid: "GRID",
+    view_list: "LIST",
+    filter_all: "All",
+    filter_ai: "AI & Mobile",
+    filter_api: "REST API",
+    filter_ui: "UI & Utility",
+    proj_1_desc: "AI-powered app that predicts car faults using OBD diagnostic data and displays live vehicle data in real time. Graded A+.",
+    proj_2_desc: "Online bookstore app that works like a digital library, allowing users to browse and buy books online.",
+    proj_3_desc: "App for browsing movies, fetching data from a REST API, and displaying categories and detailed info with smooth state management.",
+    proj_4_desc: "Body Mass Index calculator with a clean, responsive UI and instant results.",
+    play_soon: "Google Play · Soon",
+    lang_ar: "Arabic: Native",
+    lang_en: "English: Very Good",
     khamsat_tag: "KHAMSAT SERVICES",
     khamsat_headline: "FEATURED SERVICES ON KHAMSAT",
     khamsat_order: "Order on Khamsat",
@@ -105,6 +123,24 @@ const translations = {
     edu_title: "بكالوريوس علوم الحاسب والذكاء الاصطناعي",
     edu_school: "جامعة مدينة السادات · المنوفية، مصر",
     edu_grad: "مشروع التخرج: سيارتي (Sayartii)",
+    edu_desc: "نظام ذكي يتنبأ بأعطال السيارات من بيانات OBD باستخدام نموذج ذكاء اصطناعي ويعرض قراءات السيارة لحظياً.",
+    swipe_badges: "← اسحب البطاقات →",
+    swipe_services: "← اسحب الخدمات →",
+    swipe_projects: "← اسحب المشاريع →",
+    swipe_skills: "← اسحب المهارات →",
+    view_grid: "شبكة",
+    view_list: "قائمة",
+    filter_all: "الكل",
+    filter_ai: "ذكاء اصطناعي",
+    filter_api: "REST API",
+    filter_ui: "واجهات وأدوات",
+    proj_1_desc: "تطبيق ذكي يتنبأ بأعطال السيارات من بيانات OBD ويعرض حالة المركبة لحظياً. حاصل على تقدير امتياز A+.",
+    proj_2_desc: "متجر كتب إلكتروني يعمل كمكتبة رقمية تتيح للمستخدمين تصفح الكتب وشراءها بسهولة.",
+    proj_3_desc: "تطبيق لاستعراض الأفلام وجلب البيانات من REST API مع تصنيفات وتفاصيل وإدارة حالة سلسة.",
+    proj_4_desc: "حاسبة مؤشر كتلة الجسم (BMI) بواجهة متجاوبة ونظيفة ونتائج فورية.",
+    play_soon: "قريباً على Google Play",
+    lang_ar: "العربية: اللغة الأم",
+    lang_en: "الإنجليزية: جيد جداً",
     khamsat_tag: "خدمات خمسات",
     khamsat_headline: "خدماتي المميزة على خمسات",
     khamsat_order: "اطلب الخدمة الآن",
@@ -200,10 +236,11 @@ document.addEventListener("DOMContentLoaded", () => {
     obs.observe(aboutHeadlineEl);
   }
 
-  // 1. Language Toggle (EN / AR)
+  // 1. Language Toggle (EN / AR) with localStorage persistence
   const langButtons = document.querySelectorAll("[data-lang-toggle]");
   function applyLanguage(lang) {
     currentLang = lang;
+    localStorage.setItem("rz_lang", lang);
     const dict = translations[lang] || translations.en;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -246,6 +283,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (targetLang) applyLanguage(targetLang);
     });
   });
+
+  // Restore saved language on reload
+  const savedLang = localStorage.getItem("rz_lang");
+  if (savedLang === "ar" || savedLang === "en") {
+    applyLanguage(savedLang);
+  }
 
   // 2. Floating Pill Navbar on Scroll + Active Section Scroll-Spy
   const floatingNav = document.getElementById("floating-nav");
@@ -351,6 +394,60 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(val);
       }
     });
+  });
+
+  // Coming soon on Google Play toast for project launch buttons
+  document.querySelectorAll("[data-coming-soon]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const appName = btn.getAttribute("data-coming-soon") || "App";
+      showToast(
+        currentLang === "ar"
+          ? `${appName} — قريباً على Google Play`
+          : `${appName} — Launching soon on Google Play!`
+      );
+    });
+  });
+
+  // Interactive Mobile Swipe Dot Indicators
+  document.querySelectorAll("[data-swipe-carousel]").forEach((track) => {
+    const items = Array.from(track.children);
+    if (items.length < 2) return;
+
+    const dotsWrap = document.createElement("div");
+    dotsWrap.className = "sm:hidden flex items-center justify-center gap-1.5 -mt-2 mb-6";
+    dotsWrap.setAttribute("aria-hidden", "true");
+
+    const dots = items.map((_, i) => {
+      const dot = document.createElement("span");
+      dot.className = i === 0
+        ? "h-1.5 w-5 rounded-full bg-[#6D28D9] transition-all duration-300"
+        : "h-1.5 w-1.5 rounded-full bg-[#CBD5E1] transition-all duration-300";
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    track.insertAdjacentElement("afterend", dotsWrap);
+
+    track.addEventListener("scroll", () => {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let activeIdx = 0;
+      let minDist = Infinity;
+      items.forEach((item, idx) => {
+        const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+        const dist = Math.abs(center - itemCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          activeIdx = idx;
+        }
+      });
+      dots.forEach((dot, idx) => {
+        if (idx === activeIdx) {
+          dot.className = "h-1.5 w-5 rounded-full bg-[#6D28D9] transition-all duration-300";
+        } else {
+          dot.className = "h-1.5 w-1.5 rounded-full bg-[#CBD5E1] transition-all duration-300";
+        }
+      });
+    }, { passive: true });
   });
 
   // 5. Project Category Filter
@@ -495,7 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!hasVisited && preloader && preloaderCount) {
     sessionStorage.setItem("rz_visited", "1");
-    const durationMs = 2200;
+    const durationMs = 1400;
     const startTime = performance.now();
 
     function tickCounter(now) {
