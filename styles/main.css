@@ -17,22 +17,22 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--font-display) !important;
 }
 
 .font-jakarta {
-  font-family: var(--font-jakarta);
+  font-family: var(--font-jakarta) !important;
 }
 
 .font-hand {
-  font-family: var(--font-hand);
+  font-family: var(--font-hand) !important;
 }
 
 .font-mono-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono) !important;
 }
 
-/* Masked Line-by-Line Reveal */
+/* Masked Line-by-Line Container (visible by default; animated via WAAPI) */
 .line-mask {
   overflow: hidden;
   display: block;
@@ -40,23 +40,26 @@ body {
 
 .line-mask-inner {
   display: block;
-  transform: translateY(105%);
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
-.line-mask-inner.is-revealed {
-  transform: translateY(0%);
-}
-
-/* Clip-Path Selection Frame Reveal (negative inset preserves -26px widget label & -5px corner handles) */
+/* Clip-Path Selection Frame (always visible by default; animated via WAAPI) */
 .clip-reveal {
-  clip-path: inset(-34px 100% -20px -18px);
-  transition: clip-path 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
 }
 
-.clip-reveal.is-revealed {
-  clip-path: inset(-34px -20px -20px -18px);
+/* Ambient Layer: Subtle Orbital Motion on Hero Decorative Rings */
+@keyframes ambient-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(6deg); }
+}
+
+.ambient-ring {
+  animation: ambient-float 10s ease-in-out infinite;
+}
+
+.ambient-ring-slow {
+  animation: ambient-float 14s ease-in-out infinite reverse;
 }
 
 /* CTA Sheen Sweep */
@@ -345,16 +348,9 @@ body {
   transition: opacity 250ms ease;
 }
 
-/* Scroll-Reveal Utility */
+/* Scroll-Reveal Utility (visible by default; WAAPI handles entrance safely) */
 .reveal-ready {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.97);
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-ready.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform, opacity;
 }
 
 /* Tactile Click Ripple */

@@ -417,13 +417,26 @@ document.addEventListener("DOMContentLoaded", () => {
     t += 200;
 
     document.querySelectorAll(".hero-stagger").forEach((el, idx) => {
-      revealEl(el, t + idx * 120, 440);
+      revealEl(el, t + idx * 95, 420, "cubic-bezier(0.05, 0.7, 0.1, 1)");
     });
-    // Trigger masked line-by-line slide-up on Hero H1
+    // Trigger masked line-by-line slide-up on Hero H1 using WAAPI (never leaves H1 hidden)
     document.querySelectorAll("#top .line-mask-inner").forEach((line, idx) => {
-      setTimeout(() => line.classList.add("is-revealed"), t + 140 + idx * 120);
+      if (line.animate) {
+        line.animate(
+          [
+            { transform: "translateY(105%)", opacity: 0 },
+            { transform: "translateY(0%)", opacity: 1 }
+          ],
+          {
+            duration: 580,
+            delay: t + 100 + idx * 110,
+            easing: "cubic-bezier(0.05, 0.7, 0.1, 1)",
+            fill: "both"
+          }
+        );
+      }
     });
-    t += 420;
+    t += 360;
 
     document.querySelectorAll(".hero-card-pop").forEach((el, idx) => {
       revealEl(el, t + idx * 160, 480, "cubic-bezier(0.34, 1.56, 0.64, 1)");
@@ -482,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 8. Scroll Progress Bar + Native Staggered Scroll-Reveal (zero external dependency)
+  // 8. Scroll Progress Bar + LottieFiles Motion Design WAAPI Choreography (Headings ALWAYS visible)
   const scrollProgress = document.getElementById("scroll-progress");
   window.addEventListener("scroll", () => {
     if (!scrollProgress) return;
@@ -491,45 +504,71 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollProgress.style.width = `${pct}%`;
   }, { passive: true });
 
-  const revealTargets = document.querySelectorAll(".stagger-section .grid-item");
-  revealTargets.forEach((el) => el.classList.add("reveal-ready"));
+  const MD3_EMPHASIZED = "cubic-bezier(0.05, 0.7, 0.1, 1)";
+  const BOUNCE_SETTLE = "cubic-bezier(0.175, 0.885, 0.32, 1.275)";
 
   if ("IntersectionObserver" in window) {
+    // Section card / item choreography (< 400ms total stagger budget)
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const parent = entry.target.closest(".stagger-section");
-            const siblings = parent ? Array.from(parent.querySelectorAll(".grid-item")) : [entry.target];
-            const idx = Math.max(0, siblings.indexOf(entry.target));
-            setTimeout(() => {
-              entry.target.classList.add("is-visible");
-              if (entry.target.classList.contains("clip-reveal")) {
-                entry.target.classList.add("is-revealed");
-              }
-            }, idx * 75);
-            revealObs.unobserve(entry.target);
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const parent = el.closest(".stagger-section");
+          const siblings = parent ? Array.from(parent.querySelectorAll(".grid-item")) : [el];
+          const idx = Math.max(0, siblings.indexOf(el));
+          const delay = Math.min(320, idx * 65);
+
+          if (el.animate) {
+            el.animate(
+              [
+                { opacity: 0.15, transform: "translate3d(0, 22px, 0) scale(0.97)" },
+                { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
+              ],
+              { duration: 480, delay, easing: MD3_EMPHASIZED, fill: "backwards" }
+            );
           }
+          revealObs.unobserve(el);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08 }
     );
-    revealTargets.forEach((el) => revealObs.observe(el));
+    document.querySelectorAll(".stagger-section .grid-item").forEach((el) => revealObs.observe(el));
 
-    // Clip-path frame reveals, divider scale-X, and Footer masked headline
-    const extraObs = new IntersectionObserver(
+    // Selection frame clip-path reveal + divider scale-X + Footer masked headline
+    const frameObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            if (entry.target.id === "about-frame-dims") return;
-            extraObs.unobserve(entry.target);
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.classList.contains("clip-reveal") && el.animate) {
+            el.animate(
+              [
+                { clipPath: "inset(-34px 100% -20px -18px)" },
+                { clipPath: "inset(-34px -20px -20px -18px)" }
+              ],
+              { duration: 640, easing: MD3_EMPHASIZED, fill: "forwards" }
+            );
+          } else if (el.classList.contains("divider-scale") && el.animate) {
+            el.animate(
+              [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+              { duration: 680, easing: MD3_EMPHASIZED, fill: "forwards" }
+            );
+          } else if (el.classList.contains("line-mask-inner") && el.animate) {
+            el.animate(
+              [
+                { transform: "translateY(105%)", opacity: 0 },
+                { transform: "translateY(0%)", opacity: 1 }
+              ],
+              { duration: 560, easing: BOUNCE_SETTLE, fill: "backwards" }
+            );
           }
+          frameObs.unobserve(el);
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
-    document.querySelectorAll(".clip-reveal, .divider-scale, footer .line-mask-inner").forEach((el) => extraObs.observe(el));
+    document.querySelectorAll(".clip-reveal, .divider-scale, footer .line-mask-inner").forEach((el) => frameObs.observe(el));
 
     // About.widget dynamic dimension pull (120 x 66 -> 725 x 398)
     const aboutDims = document.getElementById("about-frame-dims");
@@ -541,7 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (entry.isIntersecting && !dimsDone) {
             dimsDone = true;
             const start = performance.now();
-            const dur = 850;
+            const dur = 820;
             function stepDims(now) {
               const p = Math.min(1, (now - start) / dur);
               const e = 1 - Math.pow(1 - p, 3);
@@ -549,18 +588,15 @@ document.addEventListener("DOMContentLoaded", () => {
               const h = Math.round(66 + (398 - 66) * e);
               aboutDims.textContent = `About.widget · ${w} × ${h}`;
               if (p < 1) requestAnimationFrame(stepDims);
-              else if (aboutCursor) aboutCursor.style.opacity = "0.85";
+              else if (aboutCursor) aboutCursor.style.opacity = "0.9";
             }
             requestAnimationFrame(stepDims);
             dimsObs.disconnect();
           }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.25 });
       dimsObs.observe(aboutDims);
     }
-  } else {
-    revealTargets.forEach((el) => el.classList.add("is-visible"));
-    document.querySelectorAll(".clip-reveal, .divider-scale, footer .line-mask-inner").forEach((el) => el.classList.add("is-revealed"));
   }
 
   // 9. Mouse-Move Animations: Hero/Footer Spotlight + 3D Card Tilt + Tool Icon Magnetism

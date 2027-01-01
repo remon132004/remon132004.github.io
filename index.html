@@ -21,8 +21,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Studio Design Tokens & Styles -->
-  <link rel="stylesheet" href="./styles/tokens.css?v=14" />
-  <link rel="stylesheet" href="./styles/main.css?v=14" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=15" />
+  <link rel="stylesheet" href="./styles/main.css?v=15" />
 </head>
 <body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
   <!-- Top Scroll Progress Bar -->
@@ -160,9 +160,9 @@
     <!-- ==================== HERO SPLIT BENTO + OVERLAPPING CUTOUT ==================== -->
     <section id="top" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-2 sm:pt-4">
       <div class="hero-shell hero-gradient rounded-[24px] sm:rounded-[38px] p-3.5 sm:p-8 lg:p-11 relative overflow-hidden shadow-2xl min-h-0 lg:min-h-[700px] flex flex-col justify-between">
-        <!-- Concentric decorative wave rings -->
-        <div class="absolute -top-28 left-[32%] w-[440px] h-[440px] rounded-full border-[28px] border-white/[0.06] pointer-events-none"></div>
-        <div class="absolute -top-10 left-[37%] w-[280px] h-[280px] rounded-full border border-white/10 pointer-events-none"></div>
+        <!-- Ambient Concentric Decorative Wave Rings -->
+        <div class="ambient-ring absolute -top-28 left-[32%] w-[440px] h-[440px] rounded-full border-[28px] border-white/[0.06] pointer-events-none"></div>
+        <div class="ambient-ring-slow absolute -top-10 left-[37%] w-[280px] h-[280px] rounded-full border border-white/10 pointer-events-none"></div>
 
         <!-- PLACEMENT 1: Cutout Portrait bridging the purple & white split (wrapper holds centering so animation never shifts X) -->
         <div class="hidden lg:block absolute bottom-0 left-[48%] -translate-x-1/2 rtl:left-auto rtl:right-[48%] rtl:translate-x-1/2 h-[74%] z-20 pointer-events-none">
@@ -1352,6 +1352,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script async src="https://khamsat.com/embed.js"></script>
-  <script src="./scripts/main.js?v=13" defer></script>
+  <script src="./scripts/main.js?v=15" defer></script>
 </body>
 </html>
