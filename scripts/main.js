@@ -118,8 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("rz_theme", theme);
     document.querySelectorAll(".theme-icon-moon").forEach((el) => el.classList.toggle("hidden", theme === "dark"));
     document.querySelectorAll(".theme-icon-sun").forEach((el) => el.classList.toggle("hidden", theme !== "dark"));
-    const khamsatBox = document.getElementById("khamsat-embed-box");
-    if (khamsatBox) khamsatBox.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    document.querySelectorAll(".khamsat-embed").forEach((el) => {
+      el.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    });
   }
 
   const savedTheme = localStorage.getItem("rz_theme") || "light";
