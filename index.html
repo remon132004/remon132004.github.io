@@ -276,32 +276,34 @@
               </div>
             </div>
 
-            <!-- Mobile-only Cutout (compact, no frame) -->
-            <div class="lg:hidden flex justify-center -mb-5 pt-1">
-              <img
-                src="./assets/remon-cutout.png?v=2"
-                alt="Remon Zarif Nassif"
-                class="hero-cutout-anim cutout-portrait h-40 w-auto object-contain"
-              />
-            </div>
+            <!-- Mobile-only Cutout + Frosted Bar (portrait tucked cleanly behind bar, no gap) -->
+            <div class="relative lg:contents">
+              <div class="lg:hidden relative z-10 flex justify-center -mb-3 pt-1">
+                <img
+                  src="./assets/remon-cutout.png?v=2"
+                  alt="Remon Zarif Nassif"
+                  class="hero-cutout-anim cutout-portrait h-52 min-[400px]:h-56 w-auto object-contain object-bottom"
+                />
+              </div>
 
-            <!-- Bottom Frosted Programs Strip (Continuous Marquee + Edge Fade Mask) -->
-            <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/55 backdrop-blur-md border border-white/15 px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-4 overflow-hidden">
-              <span data-i18n="hero_trusted" class="font-mono-label text-[10px] tracking-widest uppercase text-[#C4B5FD] shrink-0">
-                PROGRAMS &amp; COMMUNITIES
-              </span>
-              <div class="marquee-fade-mask overflow-hidden w-full sm:flex-1">
-                <div class="marquee-track gap-6 text-xs sm:text-sm font-jakarta font-semibold text-white/95 whitespace-nowrap">
-                  <span>DEPI</span><span class="text-white/30">|</span>
-                  <span>ITIDA</span><span class="text-white/30">|</span>
-                  <span>NTI</span><span class="text-white/30">|</span>
-                  <span>EasyLearn</span><span class="text-white/30">|</span>
-                  <span>Sadat City Univ.</span><span class="text-white/30">|</span>
-                  <span>DEPI</span><span class="text-white/30">|</span>
-                  <span>ITIDA</span><span class="text-white/30">|</span>
-                  <span>NTI</span><span class="text-white/30">|</span>
-                  <span>EasyLearn</span><span class="text-white/30">|</span>
-                  <span>Sadat City Univ.</span><span class="text-white/30">|</span>
+              <!-- Bottom Frosted Programs Strip (Continuous Marquee + Edge Fade Mask) -->
+              <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/70 backdrop-blur-md border border-white/15 px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-4 overflow-hidden">
+                <span data-i18n="hero_trusted" class="font-mono-label text-[10px] tracking-widest uppercase text-[#C4B5FD] shrink-0">
+                  PROGRAMS &amp; COMMUNITIES
+                </span>
+                <div class="marquee-fade-mask overflow-hidden w-full sm:flex-1">
+                  <div class="marquee-track gap-6 text-xs sm:text-sm font-jakarta font-semibold text-white/95 whitespace-nowrap">
+                    <span>DEPI</span><span class="text-white/30">|</span>
+                    <span>ITIDA</span><span class="text-white/30">|</span>
+                    <span>NTI</span><span class="text-white/30">|</span>
+                    <span>EasyLearn</span><span class="text-white/30">|</span>
+                    <span>Sadat City Univ.</span><span class="text-white/30">|</span>
+                    <span>DEPI</span><span class="text-white/30">|</span>
+                    <span>ITIDA</span><span class="text-white/30">|</span>
+                    <span>NTI</span><span class="text-white/30">|</span>
+                    <span>EasyLearn</span><span class="text-white/30">|</span>
+                    <span>Sadat City Univ.</span><span class="text-white/30">|</span>
+                  </div>
                 </div>
               </div>
             </div>
