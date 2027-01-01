@@ -247,11 +247,31 @@ body {
 }
 
 .lanyard-strap {
-  width: 14px;
-  height: 36px;
-  background: linear-gradient(180deg, #4C1D95 0%, #6D28D9 100%);
+  width: 16px;
+  height: 44px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #6D28D9 0px,
+    #6D28D9 6px,
+    #8B5CF6 6px,
+    #8B5CF6 12px
+  );
   border-radius: 0 0 4px 4px;
   position: relative;
+}
+
+.lanyard-strap-dark {
+  background: repeating-linear-gradient(
+    to bottom,
+    #18181B 0px,
+    #18181B 6px,
+    #3F3F46 6px,
+    #3F3F46 12px
+  );
+}
+
+.lanyard-strap-tall {
+  height: 68px;
 }
 
 .lanyard-clip {
