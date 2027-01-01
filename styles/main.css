@@ -160,6 +160,27 @@ body {
   right: 0;
 }
 
+/* Natural Arabic Editorial Typography in RTL */
+[dir="rtl"] body,
+[dir="rtl"] .font-display,
+[dir="rtl"] .font-jakarta,
+[dir="rtl"] .font-hand {
+  font-family: "IBM Plex Sans Arabic", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  line-height: 1.28 !important;
+}
+
+[dir="rtl"] .figma-cursor {
+  right: auto;
+  left: -12px;
+}
+
 .frame-handle {
   position: absolute;
   width: 9px;

@@ -65,67 +65,67 @@ const translations = {
     footer_cta: "LET'S TALK",
   },
   ar: {
-    nav_about: "نبذة عني",
+    nav_about: "عنّي",
     nav_experience: "الخبرات",
     nav_work: "الأعمال",
     nav_skills: "المهارات",
     nav_contact: "تواصل",
-    hero_pill: "ريمون ظريف • مطور Flutter",
-    hero_h1_1: "بناء تجارب",
-    hero_h1_2: "تطبيقات الموبايل",
-    hero_cta_work: "استكشف أعمالي",
-    hero_cta_wa: "تواصل عبر واتساب",
+    hero_pill: "ريمون ظريف • مطوّر تطبيقات Flutter",
+    hero_h1_1: "نصمّم ونطوّر",
+    hero_h1_2: "تطبيقات موبايل",
+    hero_cta_work: "استعرض أعمالي",
+    hero_cta_wa: "تواصل واتساب",
     hero_stat_1_label: "مشروع التخرج",
-    hero_stat_1_val: "تقدير A+",
+    hero_stat_1_val: "امتياز A+",
     hero_stat_2_label: "مصر · مدينة السادات",
     hero_stat_2_val: "Flutter وذكاء اصطناعي",
-    hero_trusted: "برامج ومبادرات تدريبية",
-    hero_avail: "متاح للعمل",
+    hero_trusted: "مبادرات وبرامج تقنية",
+    hero_avail: "متاح لمشاريع جديدة",
     hero_hi: "أهلاً، أنا ",
-    hero_sub: "أطوّر تطبيقات موبايل عالية الأداء لـ ",
-    hero_sub_hl: "Android و iOS وحلول الذكاء الاصطناعي.",
+    hero_sub: "أطوّر تطبيقات موبايل سريعة ومتكاملة لـ ",
+    hero_sub_hl: "Android و iOS والأنظمة الذكية.",
     disc_1: "تطوير تطبيقات Flutter و Dart",
-    disc_2: "معمارية نظيفة (Bloc / Cubit)",
-    disc_3: "تكامل Firebase و RESTful APIs",
-    hero_quote: "«شغوف ببناء حلول موبايل موثوقة، كود نظيف قابل للتوسع، وواجهات مستخدم سلسة.»",
+    disc_2: "معمارية نظيفة مع Bloc و Cubit",
+    disc_3: "ربط Firebase و RESTful APIs",
+    hero_quote: "«أركّز على بناء تطبيقات موبايل مستقرة بكود نظيف قابل للتوسع وتجربة استخدام مريحة وسلسة.»",
     about_tag: "01 — نبذة عني",
-    about_headline: "أصمم وأطوّر تطبيقات موبايل سريعة، قابلة للتوسع، وتحل مشكلات حقيقية.",
-    about_copy: "مطور Flutter خريج علوم الحاسب والذكاء الاصطناعي (جامعة مدينة السادات 2023–2026)، متخصص في بناء تطبيقات موبايل متعددة المنصات عالية الأداء باستخدام Flutter و Dart، مع خبرة عملية في إدارة الحالة (Bloc/Cubit, Provider) وربط الـ RESTful APIs و Firebase وقواعد البيانات.",
+    about_headline: "أحوّل الأفكار إلى تطبيقات موبايل سريعة، منظّمة، وجاهزة للنمو.",
+    about_copy: "مطوّر Flutter خريج كلية الحاسبات والذكاء الاصطناعي (جامعة مدينة السادات 2023–2026)، متخصص في بناء تطبيقات موبايل متعددة المنصات بأداء عالٍ ومعمارية نظيفة. أمتلك خبرة عملية في إدارة الحالة (Bloc/Cubit, Provider)، ربط واجهات برمجة التطبيقات REST APIs، وخدمات Firebase وقواعد البيانات.",
     stat_1_num: "A+",
-    stat_1_lbl: "مشروع التخرج Sayartii",
+    stat_1_lbl: "تقدير مشروع التخرج",
     stat_2_num: "4+",
-    stat_2_lbl: "تطبيقات منجزة",
+    stat_2_lbl: "تطبيقات موبايل منجزة",
     stat_3_num: "CS & AI",
     stat_3_lbl: "جامعة مدينة السادات",
-    about_cta_exp: "عرض الخبرات",
-    about_cta_copy: "نسخ البريد",
-    exp_tag: "02 — الخبرات العملية",
-    exp_headline: "كل شارة ومسار تدريبي",
-    exp_sub: "فرق وبرامج مختلفة، ونفس الشغف.",
+    about_cta_exp: "استعرض الخبرات",
+    about_cta_copy: "نسخ البريد الإلكتروني",
+    exp_tag: "02 — المسار العملي",
+    exp_headline: "محطات وتجارب عملية",
+    exp_sub: "مبادرات وفرق مختلفة.. بنفس الشغف والالتزام.",
     edu_title: "بكالوريوس علوم الحاسب والذكاء الاصطناعي",
     edu_school: "جامعة مدينة السادات · المنوفية، مصر",
-    edu_grad: "مشروع التخرج: Sayartii",
+    edu_grad: "مشروع التخرج: سيارتي (Sayartii)",
     khamsat_tag: "خدمات خمسات",
-    khamsat_headline: "أبرز خدماتي على خمسات",
-    khamsat_order: "اطلب الخدمة على خمسات",
-    khamsat_1_title: "اختبار تطبيقات Google Play اختبار مغلق",
-    khamsat_1_desc: "إتمام متطلبات الاختبار المغلق على Google Play لمدة 14 يوماً بمختبرين حقيقيين لضمان قبول النشر.",
-    khamsat_2_title: "ربط تطبيق Flutter بـ Firebase بشكل كامل",
-    khamsat_2_desc: "ربط شامل لتطبيق Flutter مع خدمات Firebase: تسجيل الدخول، Firestore، التخزين، والإشعارات.",
-    khamsat_3_title: "تصميم واجهة موبايل فلاتر Flutter",
-    khamsat_3_desc: "تصميم وبناء واجهات Flutter عصرية ومتجاوبة مع حركات ناعمة وتجربة مستخدم احترافية.",
-    khamsat_4_title: "رفع ونشر تطبيقك على Google Play باحترافية",
-    khamsat_4_desc: "تجهيز ملفات التطبيق وإعداد صفحة المتجر ورفع التطبيق على Google Play Console حتى القبول.",
-    khamsat_5_title: "تصميم سيرة ذاتية احترافيه بنظام ATS",
-    khamsat_5_desc: "تصميم سيرة ذاتية احترافية متوافقة مع أنظمة الفرز الآلي ATS لتبرز خبراتك وتجتاز التصفية.",
-    work_tag: "03 — أبرز المشاريع",
-    work_headline: "أعمال مختارة",
+    khamsat_headline: "خدماتي المميزة على خمسات",
+    khamsat_order: "اطلب الخدمة الآن",
+    khamsat_1_title: "اختبار تطبيقات Google Play (اختبار مغلق)",
+    khamsat_1_desc: "تنفيذ متطلبات الاختبار المغلق لمدة 14 يوماً بمختبرين حقيقيين لضمان جاهزية التطبيق للنشر الرسمي.",
+    khamsat_2_title: "ربط تطبيق Flutter بـ Firebase بالكامل",
+    khamsat_2_desc: "إعداد وربط خدمات Firebase لتطبيقك: تسجيل الدخول، Firestore، التخزين السحابي، والإشعارات.",
+    khamsat_3_title: "تصميم وتنفيذ واجهات Flutter احترافية",
+    khamsat_3_desc: "بناء شاشات Flutter عصرية متجاوبة مع جميع المقاسات وحركات تفاعلية ناعمة.",
+    khamsat_4_title: "نشر ورفع تطبيقك على Google Play باحترافية",
+    khamsat_4_desc: "تجهيز حزمة التطبيق وإعداد صفحة المتجر ومتابعة المراجعة حتى اعتماد النشر.",
+    khamsat_5_title: "تصميم سيرة ذاتية احترافية بنظام ATS",
+    khamsat_5_desc: "إعداد سيرة ذاتية منظمة ومتوافقة مع أنظمة الفرز الآلي لإبراز خبراتك بأفضل صورة.",
+    work_tag: "03 — أبرز الأعمال",
+    work_headline: "مشاريع مختارة",
     skills_tag: "04 — المهارات والتقنيات",
-    skills_headline: "المهارات التقنية والأدوات",
-    footer_headline: "منفتح دائماً للفرص والمشاريع الجديدة.",
+    skills_headline: "الأدوات والتقنيات التي أتقنها",
+    footer_headline: "جاهز دائماً للتحدي والمشروع القادم.",
     footer_pages: "الأقسام",
-    footer_connect: "تواصل معي",
-    footer_cta: "لنتحدث",
+    footer_connect: "روابط التواصل",
+    footer_cta: "تواصل معي",
   }
 };
 
@@ -214,7 +214,18 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       const key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
+      if (!dict[key]) return;
+      if (key === "footer_headline") {
+        const lines = el.querySelectorAll(".line-mask-inner");
+        if (lines.length === 2) {
+          const parts = dict[key].split(" ");
+          const mid = Math.ceil(parts.length / 2);
+          lines[0].textContent = parts.slice(0, mid).join(" ");
+          lines[1].textContent = parts.slice(mid).join(" ");
+          return;
+        }
+      }
+      el.textContent = dict[key];
     });
 
     langButtons.forEach((btn) => {
@@ -568,14 +579,25 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
           if (el.classList.contains("clip-reveal") && el.animate) {
+            const isRtl = document.documentElement.dir === "rtl";
             el.animate(
               [
-                { clipPath: "inset(-34px 86% -20px -18px)", transform: "scale(0.90)", transformOrigin: "0% 0%" },
-                { clipPath: "inset(-34px -20px -20px -18px)", transform: "scale(1)", transformOrigin: "0% 0%" }
+                {
+                  clipPath: isRtl ? "inset(-34px -20px -20px 86%)" : "inset(-34px 86% -20px -18px)",
+                  transform: "scale(0.90)",
+                  transformOrigin: isRtl ? "100% 0%" : "0% 0%"
+                },
+                {
+                  clipPath: "inset(-34px -20px -20px -18px)",
+                  transform: "scale(1)",
+                  transformOrigin: isRtl ? "100% 0%" : "0% 0%"
+                }
               ],
               { duration: 1650, easing: MD3_EMPHASIZED, fill: "forwards" }
             );
           } else if (el.classList.contains("divider-scale") && el.animate) {
+            const isRtl = document.documentElement.dir === "rtl";
+            el.style.transformOrigin = isRtl ? "100% 50%" : "0% 50%";
             el.animate(
               [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
               { duration: 1350, easing: MD3_EMPHASIZED, fill: "forwards" }
@@ -606,9 +628,10 @@ document.addEventListener("DOMContentLoaded", () => {
           if (entry.isIntersecting && !dimsDone) {
             dimsDone = true;
             if (aboutCursor && aboutCursor.animate) {
+              const isRtl = document.documentElement.dir === "rtl";
               aboutCursor.animate(
                 [
-                  { transform: "translate(-240px, -105px) scale(0.88)", opacity: 1 },
+                  { transform: `translate(${isRtl ? "240px" : "-240px"}, -105px) scale(0.88)`, opacity: 1 },
                   { transform: "translate(0px, 0px) scale(1)", opacity: 1 }
                 ],
                 { duration: 1650, easing: MD3_EMPHASIZED, fill: "forwards" }
