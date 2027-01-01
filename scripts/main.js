@@ -396,7 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hide(".tool-pop", 0, 12, 0.35);
   }
 
-  function revealEl(el, delayMs, durationMs = 760, easing = "cubic-bezier(0.22, 1, 0.36, 1)") {
+  function revealEl(el, delayMs, durationMs = 1050, easing = "cubic-bezier(0.22, 1, 0.36, 1)") {
     setTimeout(() => {
       el.style.transition = `opacity ${durationMs}ms ${easing}, transform ${durationMs}ms ${easing}`;
       el.style.opacity = "1";
@@ -407,17 +407,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function runHeroEntrance() {
     let t = 0;
 
-    document.querySelectorAll(".hero-shell").forEach((el) => revealEl(el, t, 680));
-    t += 260;
+    document.querySelectorAll(".hero-shell").forEach((el) => revealEl(el, t, 950));
+    t += 380;
 
-    document.querySelectorAll(".hero-white-card").forEach((el) => revealEl(el, t, 700));
-    t += 260;
+    document.querySelectorAll(".hero-white-card").forEach((el) => revealEl(el, t, 980));
+    t += 380;
 
-    document.querySelectorAll(".hero-cutout-anim").forEach((el) => revealEl(el, t, 820));
-    t += 240;
+    document.querySelectorAll(".hero-cutout-anim").forEach((el) => revealEl(el, t, 1150));
+    t += 340;
 
     document.querySelectorAll(".hero-stagger").forEach((el, idx) => {
-      revealEl(el, t + idx * 145, 620, "cubic-bezier(0.05, 0.7, 0.1, 1)");
+      revealEl(el, t + idx * 210, 900, "cubic-bezier(0.05, 0.7, 0.1, 1)");
     });
     // Trigger masked line-by-line slide-up on Hero H1 using WAAPI (never leaves H1 hidden)
     document.querySelectorAll("#top .line-mask-inner").forEach((line, idx) => {
@@ -428,23 +428,23 @@ document.addEventListener("DOMContentLoaded", () => {
             { transform: "translateY(0%)", opacity: 1 }
           ],
           {
-            duration: 820,
-            delay: t + 140 + idx * 160,
+            duration: 1150,
+            delay: t + 200 + idx * 240,
             easing: "cubic-bezier(0.05, 0.7, 0.1, 1)",
             fill: "both"
           }
         );
       }
     });
-    t += 480;
+    t += 680;
 
     document.querySelectorAll(".hero-card-pop").forEach((el, idx) => {
-      revealEl(el, t + idx * 200, 680, "cubic-bezier(0.34, 1.56, 0.64, 1)");
+      revealEl(el, t + idx * 280, 950, "cubic-bezier(0.34, 1.56, 0.64, 1)");
     });
-    t += 320;
+    t += 450;
 
     document.querySelectorAll(".tool-pop").forEach((el, idx) => {
-      revealEl(el, t + idx * 145, 600, "cubic-bezier(0.34, 1.56, 0.64, 1)");
+      revealEl(el, t + idx * 210, 860, "cubic-bezier(0.34, 1.56, 0.64, 1)");
     });
   }
 
@@ -508,7 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const BOUNCE_SETTLE = "cubic-bezier(0.175, 0.885, 0.32, 1.275)";
 
   if ("IntersectionObserver" in window) {
-    // Section card / item choreography (smooth editorial pace)
+    // Section card / item choreography (unhurried editorial pace)
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -517,15 +517,15 @@ document.addEventListener("DOMContentLoaded", () => {
           const parent = el.closest(".stagger-section");
           const siblings = parent ? Array.from(parent.querySelectorAll(".grid-item")) : [el];
           const idx = Math.max(0, siblings.indexOf(el));
-          const delay = Math.min(480, idx * 110);
+          const delay = Math.min(720, idx * 170);
 
           if (el.animate) {
             el.animate(
               [
-                { opacity: 0.12, transform: "translate3d(0, 28px, 0) scale(0.96)" },
+                { opacity: 0.12, transform: "translate3d(0, 32px, 0) scale(0.95)" },
                 { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
               ],
-              { duration: 760, delay, easing: MD3_EMPHASIZED, fill: "backwards" }
+              { duration: 1050, delay, easing: MD3_EMPHASIZED, fill: "backwards" }
             );
           }
           revealObs.unobserve(el);
@@ -544,15 +544,15 @@ document.addEventListener("DOMContentLoaded", () => {
           if (el.classList.contains("clip-reveal") && el.animate) {
             el.animate(
               [
-                { clipPath: "inset(-34px 86% -20px -18px)", transform: "scale(0.92)", transformOrigin: "0% 0%" },
+                { clipPath: "inset(-34px 86% -20px -18px)", transform: "scale(0.90)", transformOrigin: "0% 0%" },
                 { clipPath: "inset(-34px -20px -20px -18px)", transform: "scale(1)", transformOrigin: "0% 0%" }
               ],
-              { duration: 1150, easing: MD3_EMPHASIZED, fill: "forwards" }
+              { duration: 1650, easing: MD3_EMPHASIZED, fill: "forwards" }
             );
           } else if (el.classList.contains("divider-scale") && el.animate) {
             el.animate(
               [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-              { duration: 950, easing: MD3_EMPHASIZED, fill: "forwards" }
+              { duration: 1350, easing: MD3_EMPHASIZED, fill: "forwards" }
             );
           } else if (el.classList.contains("line-mask-inner") && el.animate) {
             el.animate(
@@ -560,7 +560,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 { transform: "translateY(105%)", opacity: 0 },
                 { transform: "translateY(0%)", opacity: 1 }
               ],
-              { duration: 820, easing: BOUNCE_SETTLE, fill: "backwards" }
+              { duration: 1150, easing: BOUNCE_SETTLE, fill: "backwards" }
             );
           }
           frameObs.unobserve(el);
@@ -582,14 +582,14 @@ document.addEventListener("DOMContentLoaded", () => {
             if (aboutCursor && aboutCursor.animate) {
               aboutCursor.animate(
                 [
-                  { transform: "translate(-220px, -95px) scale(0.88)", opacity: 1 },
+                  { transform: "translate(-240px, -105px) scale(0.88)", opacity: 1 },
                   { transform: "translate(0px, 0px) scale(1)", opacity: 1 }
                 ],
-                { duration: 1150, easing: MD3_EMPHASIZED, fill: "forwards" }
+                { duration: 1650, easing: MD3_EMPHASIZED, fill: "forwards" }
               );
             }
             const start = performance.now();
-            const dur = 1150;
+            const dur = 1650;
             function stepDims(now) {
               const p = Math.min(1, (now - start) / dur);
               const e = 1 - Math.pow(1 - p, 3);
