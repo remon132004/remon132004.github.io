@@ -324,7 +324,7 @@ html[data-theme="dark"] .lanyard-card,
 html[data-theme="dark"] .work-card,
 html[data-theme="dark"] #about .bg-white,
 html[data-theme="dark"] #experience .bg-white,
-html[data-theme="dark"] #collaborations .bg-white,
+html[data-theme="dark"] #khamsat-service .bg-white,
 html[data-theme="dark"] #projects .bg-white,
 html[data-theme="dark"] #skills .bg-white {
   background-color: #192134 !important;
@@ -334,7 +334,6 @@ html[data-theme="dark"] #skills .bg-white {
 
 html[data-theme="dark"] .hero-white-card .bg-\[\#F8FAFC\],
 html[data-theme="dark"] #experience .bg-\[\#F5F3FF\],
-html[data-theme="dark"] #collaborations .bg-\[\#F5F3FF\],
 html[data-theme="dark"] #projects .bg-\[\#EDE9FE\]\/60,
 html[data-theme="dark"] #projects .bg-\[\#F5F3FF\],
 html[data-theme="dark"] #skills .bg-\[\#F5F3FF\],
