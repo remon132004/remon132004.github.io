@@ -34,8 +34,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Studio Design Tokens & Styles -->
-  <link rel="stylesheet" href="./styles/tokens.css?v=23" />
-  <link rel="stylesheet" href="./styles/main.css?v=23" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=24" />
+  <link rel="stylesheet" href="./styles/main.css?v=24" />
 </head>
 <body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
   <!-- Top Scroll Progress Bar -->
@@ -208,23 +208,23 @@
                 <span data-i18n="hero_pill">Remon Zarif • Flutter Developer</span>
               </div>
 
-              <h1 class="hero-stagger font-jakarta text-5xl sm:text-6xl lg:text-[70px] font-extrabold text-white leading-[0.98] tracking-[-0.04em] lg:pe-28">
+              <h1 class="hero-stagger font-jakarta text-[44px] min-[400px]:text-5xl sm:text-6xl lg:text-[70px] font-extrabold text-white leading-[0.98] tracking-[-0.04em] lg:pe-28">
                 <span class="line-mask"><span data-i18n="hero_h1_1" class="line-mask-inner">Build Mobile</span></span>
                 <span class="line-mask"><span data-i18n="hero_h1_2" class="line-mask-inner text-[#E9D5FF]">Experiences</span></span>
               </h1>
 
               <!-- CTAs + Floating White Stat Cards (2-col compact on mobile) -->
               <div class="hero-stagger grid grid-cols-2 sm:grid-cols-12 gap-2.5 sm:gap-3 items-stretch pt-1 lg:max-w-[445px]">
-                <div class="col-span-2 sm:col-span-5 grid grid-cols-2 sm:flex sm:flex-col gap-2.5 sm:gap-3">
+                <div class="col-span-2 sm:col-span-5 grid grid-cols-2 sm:flex sm:flex-col gap-2 sm:gap-3">
                   <a
                     href="#projects"
-                    class="cta-sheen group flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white text-[#111827] font-semibold text-xs sm:text-sm shadow-lg hover:shadow-xl hover:bg-[#F5F3FF] transition-all cursor-pointer"
+                    class="cta-sheen group flex items-center justify-between gap-1 px-3 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white text-[#111827] font-semibold text-[12px] sm:text-sm whitespace-nowrap shadow-lg hover:shadow-xl hover:bg-[#F5F3FF] transition-all cursor-pointer"
                   >
-                    <span class="inline-flex items-center gap-1.5 sm:gap-2">
-                      <svg class="w-4 h-4 text-[#6D28D9] shrink-0 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1 sm:gap-2 min-w-0">
+                      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6D28D9] shrink-0 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                       </svg>
-                      <span data-i18n="hero_cta_work">View My Work</span>
+                      <span data-i18n="hero_cta_work" class="truncate">View My Work</span>
                     </span>
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -236,7 +236,7 @@
                     href="https://wa.me/201559144876"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-3 rounded-full border border-white/35 bg-white/10 text-white font-medium text-xs sm:text-sm hover:bg-white/20 transition-colors cursor-pointer"
+                    class="flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-full border border-white/35 bg-white/10 text-white font-medium text-[12px] sm:text-sm whitespace-nowrap hover:bg-white/20 transition-colors cursor-pointer"
                   >
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
@@ -286,11 +286,11 @@
             </div>
 
             <!-- Bottom Frosted Programs Strip (Continuous Marquee + Edge Fade Mask) -->
-            <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/55 backdrop-blur-md border border-white/15 px-4 py-3 flex items-center gap-4 overflow-hidden">
+            <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/55 backdrop-blur-md border border-white/15 px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-4 overflow-hidden">
               <span data-i18n="hero_trusted" class="font-mono-label text-[10px] tracking-widest uppercase text-[#C4B5FD] shrink-0">
                 PROGRAMS &amp; COMMUNITIES
               </span>
-              <div class="marquee-fade-mask overflow-hidden flex-1">
+              <div class="marquee-fade-mask overflow-hidden w-full sm:flex-1">
                 <div class="marquee-track gap-6 text-xs sm:text-sm font-jakarta font-semibold text-white/95 whitespace-nowrap">
                   <span>DEPI</span><span class="text-white/30">|</span>
                   <span>ITIDA</span><span class="text-white/30">|</span>
@@ -410,15 +410,6 @@
                 </div>
               </div>
 
-              <!-- Mobile Drawer -->
-              <div id="mobile-menu" class="hidden sm:hidden py-3 border-b border-[#F1F5F9] space-y-1.5">
-                <a href="#about" data-i18n="nav_about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">About</a>
-                <a href="#experience" data-i18n="nav_experience" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">Experience</a>
-                <a href="#projects" data-i18n="nav_work" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">Work</a>
-                <a href="#skills" data-i18n="nav_skills" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-[#F5F3FF]">Skills</a>
-                <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold bg-[#6D28D9] text-white text-center">Contact</a>
-              </div>
-
               <!-- Intro & Disciplines (shifted left into open white space, bigger text & icons) -->
               <div class="space-y-5 py-3 hero-stagger lg:ps-[28%]">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F3FF] border border-[#EDE9FE] text-sm font-medium text-[#64748B]">
@@ -474,9 +465,9 @@
 
               <!-- Quote Card + 5 Circular Tool Badges (shifted left, bigger icons) -->
               <div class="hero-stagger space-y-4 pt-2 lg:ps-[28%]">
-                <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 flex items-start gap-4">
-                  <img src="./assets/remon-cutout.png" alt="" class="w-12 h-12 rounded-xl bg-[#EDE9FE] object-cover object-top shrink-0" />
-                  <div>
+                <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 sm:p-5 flex items-start gap-3 sm:gap-4">
+                  <img src="./assets/remon-cutout.png" alt="" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#EDE9FE] object-cover object-top shrink-0" />
+                  <div class="min-w-0">
                     <p class="text-sm font-bold text-[#111827]">Remon Zarif Nassif <span class="font-normal text-[#64748B]">· Flutter Developer</span></p>
                     <p data-i18n="hero_quote" class="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
                       “Passionate about building reliable mobile solutions, clean architecture, and intuitive user interfaces.”
@@ -566,18 +557,18 @@
         Flutter Developer with a degree in Computer Science and Artificial Intelligence (Sadat City University, 2023–2026), specializing in building scalable, high-performance cross-platform mobile applications. Proficient in Flutter and Dart, with hands-on experience in state management (Bloc/Cubit, Provider), RESTful API integration, Firebase, and database management.
       </p>
 
-      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
-        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5">
+      <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-8">
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-2.5 sm:p-5 min-w-0">
           <p data-i18n="stat_1_num" class="font-display text-2xl sm:text-3xl font-bold text-[#6D28D9]">A+</p>
-          <p data-i18n="stat_1_lbl" class="text-[11px] sm:text-sm text-[#64748B] mt-1 leading-tight">Sayartii Grad Project</p>
+          <p data-i18n="stat_1_lbl" class="text-[10.5px] sm:text-sm text-[#64748B] mt-1 leading-tight">Sayartii Grad Project</p>
         </div>
-        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5">
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-2.5 sm:p-5 min-w-0">
           <p data-i18n="stat_2_num" class="font-display text-2xl sm:text-3xl font-bold text-[#111827]">4+</p>
-          <p data-i18n="stat_2_lbl" class="text-[11px] sm:text-sm text-[#64748B] mt-1 leading-tight">Shipped Flutter Apps</p>
+          <p data-i18n="stat_2_lbl" class="text-[10.5px] sm:text-sm text-[#64748B] mt-1 leading-tight">Shipped Flutter Apps</p>
         </div>
-        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5">
-          <p data-i18n="stat_3_num" class="font-display text-xl sm:text-3xl font-bold text-[#111827]">CS &amp; AI</p>
-          <p data-i18n="stat_3_lbl" class="text-[11px] sm:text-sm text-[#64748B] mt-1 leading-tight">Sadat City University</p>
+        <div class="grid-item bg-white border border-[#E2E8F0] rounded-2xl p-2.5 sm:p-5 min-w-0">
+          <p data-i18n="stat_3_num" class="font-display text-lg min-[400px]:text-xl sm:text-3xl font-bold text-[#111827] leading-tight">CS &amp; AI</p>
+          <p data-i18n="stat_3_lbl" class="text-[10.5px] sm:text-sm text-[#64748B] mt-1 leading-tight">Sadat City University</p>
         </div>
       </div>
 
@@ -656,13 +647,13 @@
         <p data-i18n="exp_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
           02 — EXPERIENCE
         </p>
-        <div class="inline-block clip-reveal selection-frame rounded-md px-6 py-3">
+        <div class="inline-block clip-reveal selection-frame rounded-md px-4 sm:px-6 py-2.5 sm:py-3 max-w-full">
           <span class="selection-frame-label">Experience.widget · 694 × 99</span>
           <span class="frame-handle tl" aria-hidden="true"></span>
           <span class="frame-handle tr" aria-hidden="true"></span>
           <span class="frame-handle bl" aria-hidden="true"></span>
           <span class="frame-handle br" aria-hidden="true"></span>
-          <h2 data-i18n="exp_headline" class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
+          <h2 data-i18n="exp_headline" class="font-display text-2xl min-[400px]:text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
             EVERY BADGE I'VE WORN
           </h2>
         </div>
@@ -804,13 +795,13 @@
         <p data-i18n="khamsat_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
           KHAMSAT SERVICES
         </p>
-        <div class="inline-block clip-reveal selection-frame rounded-md px-5 py-2.5">
+        <div class="inline-block clip-reveal selection-frame rounded-md px-4 sm:px-5 py-2 sm:py-2.5 max-w-full">
           <span class="selection-frame-label">Khamsat.widget · 5 Services</span>
           <span class="frame-handle tl" aria-hidden="true"></span>
           <span class="frame-handle tr" aria-hidden="true"></span>
           <span class="frame-handle bl" aria-hidden="true"></span>
           <span class="frame-handle br" aria-hidden="true"></span>
-          <h2 data-i18n="khamsat_headline" class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
+          <h2 data-i18n="khamsat_headline" class="font-display text-2xl min-[400px]:text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
             FEATURED SERVICES ON KHAMSAT
           </h2>
         </div>
@@ -860,13 +851,13 @@
           <p data-i18n="work_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
             03 — SELECTED WORK
           </p>
-          <div class="inline-block clip-reveal selection-frame rounded-md px-5 py-2.5">
+          <div class="inline-block clip-reveal selection-frame rounded-md px-4 sm:px-5 py-2 sm:py-2.5 max-w-full">
             <span class="selection-frame-label">Work.widget · 654 × 118</span>
             <span class="frame-handle tl" aria-hidden="true"></span>
             <span class="frame-handle tr" aria-hidden="true"></span>
             <span class="frame-handle bl" aria-hidden="true"></span>
             <span class="frame-handle br" aria-hidden="true"></span>
-            <h2 data-i18n="work_headline" class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
+            <h2 data-i18n="work_headline" class="font-display text-2xl min-[400px]:text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
               SELECTED WORK
             </h2>
           </div>
@@ -1064,7 +1055,7 @@
           <span class="px-2.5 py-1 rounded-full bg-[#F5F3FF] shrink-0">Self-Motivation</span>
         </div>
 
-        <div class="flex items-center gap-3 text-xs shrink-0">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs shrink-0">
           <span data-i18n="lang_ar" class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] font-semibold">Arabic: Native</span>
           <span data-i18n="lang_en" class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#334155] font-semibold">English: Very Good</span>
         </div>
@@ -1073,7 +1064,7 @@
 
     <!-- ==================== STUDIO PURPLE FOOTER (EXACT REFERENCE MATCH) ==================== -->
     <footer id="contact" class="w-[98%] max-w-[1640px] mx-auto px-2 sm:px-4 pt-12">
-      <div class="hero-gradient footer-tab rounded-[28px] sm:rounded-[32px] px-5 sm:px-12 lg:px-14 pt-8 sm:pt-10 pb-0 text-white relative shadow-2xl">
+      <div class="hero-gradient footer-tab rounded-[28px] sm:rounded-[32px] px-4 sm:px-12 lg:px-14 pt-8 sm:pt-10 pb-0 text-white relative shadow-2xl">
         <!-- Top Row: Name + Centered Headline -->
         <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-3 sm:gap-6 mb-6 sm:mb-10 relative z-10">
           <div class="lg:col-span-3">
@@ -1093,14 +1084,14 @@
         </div>
 
         <!-- 3-Column Middle: PAGES | PORTRAIT | FOLLOW ME (side-by-side Pages & Follow on mobile) -->
-        <div class="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 items-end relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-8 items-end relative z-10">
           <!-- Left: PAGES -->
-          <div class="col-span-1 lg:col-span-4 pb-4 lg:pb-10 space-y-3 sm:space-y-4 lg:ps-8">
-            <p data-i18n="footer_pages" class="font-mono-label text-[11px] uppercase tracking-widest text-[#C4B5FD]">PAGES</p>
-            <ul class="space-y-1 sm:space-y-1.5 font-display font-bold text-lg sm:text-3xl tracking-tight uppercase">
+          <div class="col-span-1 lg:col-span-4 pb-4 lg:pb-10 space-y-3 sm:space-y-4 lg:ps-8 min-w-0">
+            <p data-i18n="footer_pages" class="font-mono-label text-[10px] sm:text-[11px] uppercase tracking-widest text-[#C4B5FD]">PAGES</p>
+            <ul class="space-y-1 sm:space-y-1.5 font-display font-bold text-base min-[400px]:text-lg sm:text-3xl tracking-tight uppercase">
               <li>
-                <a href="#top" class="inline-flex items-center gap-2.5 text-white">
-                  <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                <a href="#top" class="inline-flex items-center gap-2 text-white">
+                  <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white shrink-0" aria-hidden="true"></span>
                   <span>HOME</span>
                 </a>
               </li>
@@ -1128,25 +1119,25 @@
           </div>
 
           <!-- Right: FOLLOW ME (with Official Khamsat Icon + WhatsApp + LinkedIn + Email + Phone) -->
-          <div class="col-span-1 order-2 lg:order-3 lg:col-span-4 pb-4 lg:pb-10 space-y-3 lg:pe-6">
-            <p data-i18n="footer_connect" class="font-mono-label text-[11px] uppercase tracking-widest text-[#C4B5FD]">FOLLOW ME</p>
-            <div class="space-y-2.5">
+          <div class="col-span-1 order-2 lg:order-3 lg:col-span-4 pb-4 lg:pb-10 space-y-2.5 sm:space-y-3 lg:pe-6 min-w-0">
+            <p data-i18n="footer_connect" class="font-mono-label text-[10px] sm:text-[11px] uppercase tracking-widest text-[#C4B5FD]">FOLLOW ME</p>
+            <div class="space-y-2 sm:space-y-2.5">
               <!-- WhatsApp -->
               <a
                 href="https://wa.me/201559144876"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+                class="flex items-center justify-between gap-1.5 sm:gap-3 group text-[10px] min-[400px]:text-[11px] sm:text-xs font-mono-label tracking-normal sm:tracking-wider uppercase text-white/90 hover:text-white min-w-0"
               >
-                <span class="flex items-center gap-3.5">
-                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <span class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+                  <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors shrink-0">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
                     </svg>
                   </span>
-                  <span>WHATSAPP</span>
+                  <span class="truncate">WHATSAPP</span>
                 </span>
-                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+                <span class="text-white/60 group-hover:text-white transition-colors shrink-0">↗</span>
               </a>
 
               <!-- Khamsat (Official Brand Mark) -->
@@ -1154,19 +1145,19 @@
                 href="https://khamsat.com/user/remon132004"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+                class="flex items-center justify-between gap-1.5 sm:gap-3 group text-[10px] min-[400px]:text-[11px] sm:text-xs font-mono-label tracking-normal sm:tracking-wider uppercase text-white/90 hover:text-white min-w-0"
               >
-                <span class="flex items-center gap-3.5">
-                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-[#F59E0B] bg-[#F59E0B]/15 flex items-center justify-center transition-colors">
+                <span class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+                  <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-white/25 group-hover:border-[#F59E0B] bg-[#F59E0B]/15 flex items-center justify-center transition-colors shrink-0">
                     <!-- Official Khamsat Emblem (Golden Orange Hexagon/Square + Arabic ٥) -->
-                    <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                       <rect x="2" y="2" width="28" height="28" rx="6" fill="#F29400"/>
                       <path d="M16 7.2C12.1 7.2 9.4 9.7 9.4 13.1C9.4 15.6 10.9 17.5 13.3 18.4C11.1 19.3 9.7 21.1 9.7 23.4C9.7 24.1 10.2 24.7 11 24.7H21C21.8 24.7 22.3 24.1 22.3 23.4C22.3 21.1 20.9 19.3 18.7 18.4C21.1 17.5 22.6 15.6 22.6 13.1C22.6 9.7 19.9 7.2 16 7.2ZM16 10.4C18 10.4 19.3 11.6 19.3 13.3C19.3 15 18 16.2 16 16.2C14 16.2 12.7 15 12.7 13.3C12.7 11.6 14 10.4 16 10.4ZM16 19.4C18 19.4 19.1 20.4 19.2 21.9H12.8C12.9 20.4 14 19.4 16 19.4Z" fill="#FFFFFF"/>
                     </svg>
                   </span>
-                  <span>KHAMSAT</span>
+                  <span class="truncate">KHAMSAT</span>
                 </span>
-                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+                <span class="text-white/60 group-hover:text-white transition-colors shrink-0">↗</span>
               </a>
 
               <!-- LinkedIn -->
@@ -1174,46 +1165,46 @@
                 href="https://linkedin.com/in/remonzarif"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+                class="flex items-center justify-between gap-1.5 sm:gap-3 group text-[10px] min-[400px]:text-[11px] sm:text-xs font-mono-label tracking-normal sm:tracking-wider uppercase text-white/90 hover:text-white min-w-0"
               >
-                <span class="flex items-center gap-3.5">
-                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center font-display font-bold text-xs transition-colors">in</span>
-                  <span>LINKEDIN</span>
+                <span class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+                  <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center font-display font-bold text-[11px] sm:text-xs transition-colors shrink-0">in</span>
+                  <span class="truncate">LINKEDIN</span>
                 </span>
-                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+                <span class="text-white/60 group-hover:text-white transition-colors shrink-0">↗</span>
               </a>
 
               <!-- Email -->
               <a
                 href="mailto:remon132004@gmail.com"
-                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+                class="flex items-center justify-between gap-1.5 sm:gap-3 group text-[10px] min-[400px]:text-[11px] sm:text-xs font-mono-label tracking-normal sm:tracking-wider uppercase text-white/90 hover:text-white min-w-0"
               >
-                <span class="flex items-center gap-3.5">
-                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <span class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+                  <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors shrink-0">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                       <polyline points="22,6 12,13 2,6"/>
                     </svg>
                   </span>
-                  <span>EMAIL</span>
+                  <span class="truncate">EMAIL</span>
                 </span>
-                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+                <span class="text-white/60 group-hover:text-white transition-colors shrink-0">↗</span>
               </a>
 
               <!-- Phone -->
               <a
                 href="tel:01559144876"
-                class="flex items-center justify-between gap-3 group text-xs font-mono-label tracking-wider uppercase text-white/90 hover:text-white"
+                class="flex items-center justify-between gap-1.5 sm:gap-3 group text-[10px] min-[400px]:text-[11px] sm:text-xs font-mono-label tracking-normal sm:tracking-wider uppercase text-white/90 hover:text-white min-w-0"
               >
-                <span class="flex items-center gap-3.5">
-                  <span class="w-9 h-9 rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <span class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+                  <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-white/25 group-hover:border-white/60 flex items-center justify-center transition-colors shrink-0">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                     </svg>
                   </span>
-                  <span>01559144876</span>
+                  <span class="truncate">01559144876</span>
                 </span>
-                <span class="text-white/60 group-hover:text-white transition-colors">↗</span>
+                <span class="text-white/60 group-hover:text-white transition-colors shrink-0">↗</span>
               </a>
             </div>
           </div>
@@ -1362,6 +1353,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script async src="https://khamsat.com/embed.js"></script>
-  <script src="./scripts/main.js?v=23" defer></script>
+  <script src="./scripts/main.js?v=24" defer></script>
 </body>
 </html>
