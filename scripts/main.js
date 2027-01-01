@@ -419,6 +419,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".hero-stagger").forEach((el, idx) => {
       revealEl(el, t + idx * 120, 440);
     });
+    // Trigger masked line-by-line slide-up on Hero H1
+    document.querySelectorAll("#top .line-mask-inner").forEach((line, idx) => {
+      setTimeout(() => line.classList.add("is-revealed"), t + 140 + idx * 120);
+    });
     t += 420;
 
     document.querySelectorAll(".hero-card-pop").forEach((el, idx) => {
@@ -500,6 +504,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const idx = Math.max(0, siblings.indexOf(entry.target));
             setTimeout(() => {
               entry.target.classList.add("is-visible");
+              if (entry.target.classList.contains("clip-reveal")) {
+                entry.target.classList.add("is-revealed");
+              }
             }, idx * 75);
             revealObs.unobserve(entry.target);
           }
@@ -508,8 +515,52 @@ document.addEventListener("DOMContentLoaded", () => {
       { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
     );
     revealTargets.forEach((el) => revealObs.observe(el));
+
+    // Clip-path frame reveals, divider scale-X, and Footer masked headline
+    const extraObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            if (entry.target.id === "about-frame-dims") return;
+            extraObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    document.querySelectorAll(".clip-reveal, .divider-scale, footer .line-mask-inner").forEach((el) => extraObs.observe(el));
+
+    // About.widget dynamic dimension pull (120 x 66 -> 725 x 398)
+    const aboutDims = document.getElementById("about-frame-dims");
+    const aboutCursor = document.getElementById("about-figma-cursor");
+    if (aboutDims) {
+      let dimsDone = false;
+      const dimsObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !dimsDone) {
+            dimsDone = true;
+            const start = performance.now();
+            const dur = 850;
+            function stepDims(now) {
+              const p = Math.min(1, (now - start) / dur);
+              const e = 1 - Math.pow(1 - p, 3);
+              const w = Math.round(120 + (725 - 120) * e);
+              const h = Math.round(66 + (398 - 66) * e);
+              aboutDims.textContent = `About.widget · ${w} × ${h}`;
+              if (p < 1) requestAnimationFrame(stepDims);
+              else if (aboutCursor) aboutCursor.style.opacity = "0.85";
+            }
+            requestAnimationFrame(stepDims);
+            dimsObs.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+      dimsObs.observe(aboutDims);
+    }
   } else {
     revealTargets.forEach((el) => el.classList.add("is-visible"));
+    document.querySelectorAll(".clip-reveal, .divider-scale, footer .line-mask-inner").forEach((el) => el.classList.add("is-revealed"));
   }
 
   // 9. Mouse-Move Animations: Hero/Footer Spotlight + 3D Card Tilt + Tool Icon Magnetism

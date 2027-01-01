@@ -9,11 +9,11 @@
     content="Portfolio of Remon Zarif Nassif — Flutter Developer & CS/AI graduate specializing in scalable cross-platform mobile apps, Clean Architecture, Bloc/Cubit, and Firebase."
   />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Exact Match (Barlow Condensed, Plus Jakarta Sans, Caveat, JetBrains Mono & IBM Plex Sans Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Caveat:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -21,8 +21,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Studio Design Tokens & Styles -->
-  <link rel="stylesheet" href="./styles/tokens.css?v=10" />
-  <link rel="stylesheet" href="./styles/main.css?v=10" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=13" />
+  <link rel="stylesheet" href="./styles/main.css?v=13" />
 </head>
 <body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
   <!-- Top Scroll Progress Bar -->
@@ -195,9 +195,9 @@
                 <span data-i18n="hero_pill">Remon Zarif • Flutter Developer</span>
               </div>
 
-              <h1 class="hero-stagger font-display text-5xl sm:text-6xl lg:text-[70px] font-bold text-white leading-[1.01] tracking-tight lg:pe-28">
-                <span data-i18n="hero_h1_1" class="block">Build Mobile</span>
-                <span data-i18n="hero_h1_2" class="block text-[#E9D5FF]">Experiences</span>
+              <h1 class="hero-stagger font-jakarta text-5xl sm:text-6xl lg:text-[70px] font-extrabold text-white leading-[0.98] tracking-[-0.04em] lg:pe-28">
+                <span class="line-mask"><span data-i18n="hero_h1_1" class="line-mask-inner">Build Mobile</span></span>
+                <span class="line-mask"><span data-i18n="hero_h1_2" class="line-mask-inner text-[#E9D5FF]">Experiences</span></span>
               </h1>
 
               <!-- CTAs + Floating White Stat Cards (2-col compact on mobile) -->
@@ -205,15 +205,15 @@
                 <div class="col-span-2 sm:col-span-5 grid grid-cols-2 sm:flex sm:flex-col gap-2.5 sm:gap-3">
                   <a
                     href="#projects"
-                    class="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white text-[#111827] font-semibold text-xs sm:text-sm shadow-lg hover:bg-[#F5F3FF] transition-colors cursor-pointer"
+                    class="cta-sheen group flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white text-[#111827] font-semibold text-xs sm:text-sm shadow-lg hover:shadow-xl hover:bg-[#F5F3FF] transition-all cursor-pointer"
                   >
                     <span class="inline-flex items-center gap-1.5 sm:gap-2">
-                      <svg class="w-4 h-4 text-[#6D28D9] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <svg class="w-4 h-4 text-[#6D28D9] shrink-0 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                       </svg>
                       <span data-i18n="hero_cta_work">View My Work</span>
                     </span>
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -272,21 +272,24 @@
               />
             </div>
 
-            <!-- Bottom Frosted Programs Strip (z-30 in front of bottom suit edge) -->
-            <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/55 backdrop-blur-md border border-white/15 px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span data-i18n="hero_trusted" class="font-mono-label text-[10px] tracking-widest uppercase text-[#C4B5FD]">
+            <!-- Bottom Frosted Programs Strip (Continuous Marquee + Edge Fade Mask) -->
+            <div class="hero-stagger relative z-30 rounded-2xl bg-[#1E1B4B]/55 backdrop-blur-md border border-white/15 px-4 py-3 flex items-center gap-4 overflow-hidden">
+              <span data-i18n="hero_trusted" class="font-mono-label text-[10px] tracking-widest uppercase text-[#C4B5FD] shrink-0">
                 PROGRAMS &amp; COMMUNITIES
               </span>
-              <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-display font-semibold text-white/95">
-                <span>DEPI</span>
-                <span class="text-white/30">|</span>
-                <span>ITIDA</span>
-                <span class="text-white/30">|</span>
-                <span>NTI</span>
-                <span class="text-white/30">|</span>
-                <span>EasyLearn</span>
-                <span class="text-white/30">|</span>
-                <span>Sadat City Univ.</span>
+              <div class="marquee-fade-mask overflow-hidden flex-1">
+                <div class="marquee-track gap-6 text-xs sm:text-sm font-jakarta font-semibold text-white/95 whitespace-nowrap">
+                  <span>DEPI</span><span class="text-white/30">|</span>
+                  <span>ITIDA</span><span class="text-white/30">|</span>
+                  <span>NTI</span><span class="text-white/30">|</span>
+                  <span>EasyLearn</span><span class="text-white/30">|</span>
+                  <span>Sadat City Univ.</span><span class="text-white/30">|</span>
+                  <span>DEPI</span><span class="text-white/30">|</span>
+                  <span>ITIDA</span><span class="text-white/30">|</span>
+                  <span>NTI</span><span class="text-white/30">|</span>
+                  <span>EasyLearn</span><span class="text-white/30">|</span>
+                  <span>Sadat City Univ.</span><span class="text-white/30">|</span>
+                </div>
               </div>
             </div>
           </div>
@@ -406,12 +409,15 @@
               <!-- Intro & Disciplines (shifted left into open white space, bigger text & icons) -->
               <div class="space-y-5 py-3 hero-stagger lg:ps-[28%]">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F3FF] border border-[#EDE9FE] text-sm font-medium text-[#64748B]">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#6D28D9]"></span>
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6D28D9] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#6D28D9]"></span>
+                  </span>
                   <span data-i18n="hero_avail">Available for work</span>
                 </span>
 
                 <div>
-                  <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#111827] leading-tight">
+                  <h2 class="font-jakarta text-4xl sm:text-5xl font-extrabold text-[#111827] leading-tight tracking-tight">
                     <span data-i18n="hero_hi">Hi, I’m </span><span class="text-[#6D28D9]">Remon.</span>
                   </h2>
                   <p class="text-lg sm:text-xl text-[#475569] mt-2 leading-relaxed">
@@ -521,17 +527,27 @@
         01 — ABOUT ME
       </p>
 
-      <div class="grid-item selection-frame rounded-lg p-6 sm:p-10 mb-8">
-        <span class="selection-frame-label">About.widget · 725 × 398</span>
+      <div class="grid-item clip-reveal selection-frame rounded-lg p-6 sm:p-10 mb-8 relative">
+        <span id="about-frame-dims" class="selection-frame-label">About.widget · 725 × 398</span>
         <span class="frame-handle tl" aria-hidden="true"></span>
         <span class="frame-handle tr" aria-hidden="true"></span>
         <span class="frame-handle bl" aria-hidden="true"></span>
         <span class="frame-handle br" aria-hidden="true"></span>
 
-        <h2 id="about-typewriter" data-i18n="about_headline" class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+        <!-- Animated Remon Figma Cursor Badge -->
+        <div id="about-figma-cursor" class="figma-cursor hidden sm:flex items-center gap-1" aria-hidden="true">
+          <svg class="w-4 h-4 text-[#7C3AED] drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 2l16 9-7 2-3 7z"/>
+          </svg>
+          <span class="px-2 py-0.5 rounded-full bg-[#7C3AED] text-white font-mono-label text-[10px] font-bold shadow">Remon</span>
+        </div>
+
+        <h2 id="about-typewriter" data-i18n="about_headline" class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[1.02]">
           I BUILD MOBILE APPS THAT RUN FAST, SCALE CLEANLY &amp; SOLVE REAL PROBLEMS.
         </h2>
       </div>
+
+      <div class="divider-scale h-px bg-gradient-to-r from-[#6D28D9]/40 via-[#DDD6FE] to-transparent mb-6"></div>
 
       <p data-i18n="about_copy" class="grid-item text-lg sm:text-xl text-[#475569] leading-relaxed max-w-4xl mb-10">
         Flutter Developer with a degree in Computer Science and Artificial Intelligence (Sadat City University, 2023–2026), specializing in building scalable, high-performance cross-platform mobile applications. Proficient in Flutter and Dart, with hands-on experience in state management (Bloc/Cubit, Provider), RESTful API integration, Firebase, and database management.
@@ -627,17 +643,17 @@
         <p data-i18n="exp_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
           02 — EXPERIENCE
         </p>
-        <div class="inline-block selection-frame rounded-md px-6 py-3">
+        <div class="inline-block clip-reveal selection-frame rounded-md px-6 py-3">
           <span class="selection-frame-label">Experience.widget · 694 × 99</span>
           <span class="frame-handle tl" aria-hidden="true"></span>
           <span class="frame-handle tr" aria-hidden="true"></span>
           <span class="frame-handle bl" aria-hidden="true"></span>
           <span class="frame-handle br" aria-hidden="true"></span>
-          <h2 data-i18n="exp_headline" class="font-display text-2xl sm:text-4xl font-bold text-[#111827]">
+          <h2 data-i18n="exp_headline" class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
             EVERY BADGE I'VE WORN
           </h2>
         </div>
-        <p data-i18n="exp_sub" class="text-sm text-[#64748B] mt-3 italic">Different teams &amp; programs. Same passion.</p>
+        <p data-i18n="exp_sub" class="font-hand text-2xl sm:text-3xl text-[#6D28D9] mt-3">Different teams &amp; programs. Same passion.</p>
       </div>
 
       <!-- Horizontal Rail for Hanging Lanyards -->
@@ -782,13 +798,13 @@
         <p class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
           KHAMSAT SERVICE
         </p>
-        <div class="inline-block selection-frame rounded-md px-5 py-2.5">
+        <div class="inline-block clip-reveal selection-frame rounded-md px-5 py-2.5">
           <span class="selection-frame-label">Khamsat.widget · 5 Services</span>
           <span class="frame-handle tl" aria-hidden="true"></span>
           <span class="frame-handle tr" aria-hidden="true"></span>
           <span class="frame-handle bl" aria-hidden="true"></span>
           <span class="frame-handle br" aria-hidden="true"></span>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#111827]">
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
             FEATURED SERVICE ON KHAMSAT
           </h2>
         </div>
@@ -838,13 +854,13 @@
           <p data-i18n="work_tag" class="font-mono-label text-xs uppercase tracking-widest text-[#6D28D9] font-semibold mb-9">
             03 — SELECTED WORK
           </p>
-          <div class="inline-block selection-frame rounded-md px-5 py-2.5">
+          <div class="inline-block clip-reveal selection-frame rounded-md px-5 py-2.5">
             <span class="selection-frame-label">Work.widget · 654 × 118</span>
             <span class="frame-handle tl" aria-hidden="true"></span>
             <span class="frame-handle tr" aria-hidden="true"></span>
             <span class="frame-handle bl" aria-hidden="true"></span>
             <span class="frame-handle br" aria-hidden="true"></span>
-            <h2 data-i18n="work_headline" class="font-display text-2xl sm:text-4xl font-bold text-[#111827]">
+            <h2 data-i18n="work_headline" class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111827]">
               SELECTED WORK
             </h2>
           </div>
@@ -1057,9 +1073,9 @@
           </div>
 
           <div class="lg:col-span-6 text-center">
-            <h2 data-i18n="footer_headline" class="font-display text-2xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-tight uppercase">
-              <span class="block text-white">ALWAYS OPEN</span>
-              <span class="block text-[#C4B5FD]">FOR WHAT’S NEXT.</span>
+            <h2 data-i18n="footer_headline" class="font-display text-3xl sm:text-5xl lg:text-[58px] font-extrabold leading-[0.98] tracking-tight uppercase">
+              <span class="line-mask"><span class="line-mask-inner text-white">ALWAYS OPEN</span></span>
+              <span class="line-mask"><span class="line-mask-inner text-[#C4B5FD]">FOR WHAT’S NEXT.</span></span>
             </h2>
           </div>
 
@@ -1094,10 +1110,10 @@
             />
             <a
               href="mailto:remon132004@gmail.com"
-              class="absolute bottom-5 z-30 inline-flex items-center gap-2.5 px-7 py-3 rounded-2xl bg-gradient-to-r from-[#EDE9FE] to-white text-[#111827] font-display font-bold text-sm shadow-2xl hover:scale-105 transition-transform cursor-pointer"
+              class="cta-sheen group absolute bottom-5 z-30 inline-flex items-center gap-2.5 px-7 py-3 rounded-2xl bg-gradient-to-r from-[#EDE9FE] to-white text-[#111827] font-jakarta font-bold text-sm shadow-2xl hover:scale-105 transition-transform cursor-pointer"
             >
               <span data-i18n="footer_cta">LET'S TALK</span>
-              <span>↗</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
             </a>
           </div>
 
@@ -1336,6 +1352,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script async src="https://khamsat.com/embed.js"></script>
-  <script src="./scripts/main.js?v=12" defer></script>
+  <script src="./scripts/main.js?v=13" defer></script>
 </body>
 </html>

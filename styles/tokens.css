@@ -1,4 +1,4 @@
-/* Studio Design Tokens - Inspired by Editorial/Figma Canvas & UI/UX Pro Max */
+/* Studio Design Tokens - Exact Typography & Palette Match */
 
 :root {
   --color-bg-canvas: #F9F8FC;
@@ -18,8 +18,9 @@
   --color-border: #E2E8F0;
   --color-border-violet: #DDD6FE;
 
-  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
-  --font-body: "Plus Jakarta Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Barlow Condensed", "IBM Plex Sans Arabic", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", monospace;
 
   --radius-card: 24px;
