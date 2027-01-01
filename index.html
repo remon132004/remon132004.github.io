@@ -21,8 +21,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Studio Design Tokens & Styles -->
-  <link rel="stylesheet" href="./styles/tokens.css?v=15" />
-  <link rel="stylesheet" href="./styles/main.css?v=15" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=18" />
+  <link rel="stylesheet" href="./styles/main.css?v=18" />
 </head>
 <body class="canvas-grid min-h-screen text-[#111827] selection:bg-[#6D28D9] selection:text-white">
   <!-- Top Scroll Progress Bar -->
@@ -662,107 +662,100 @@
       <!-- Mobile Swipe Hint -->
       <p class="sm:hidden text-center font-mono-label text-[11px] text-[#6D28D9] mb-3">← Swipe badges →</p>
 
-      <!-- 4 Hanging Lanyards (Mobile Swipe Carousel -> Desktop Grid) -->
+      <!-- 4 Hanging Lanyards (Exact ID-Badge Card Design with Real Logos) -->
       <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 relative z-10">
-        <!-- Badge 01 -->
+        <!-- Badge 01: DEPI -->
         <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:-rotate-2">
           <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
           <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
-          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
-            <div>
-              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
-              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl shadow-md flex flex-col justify-between overflow-hidden flex-1">
+            <div class="p-5 pb-4">
+              <div class="w-10 h-2 rounded-full bg-[#F1F5F9] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-[11px] font-mono-label tracking-widest uppercase mb-3">
+                <span class="text-[#64748B]">INTERN TRACK</span>
                 <span class="text-[#6D28D9] font-bold">N°01</span>
-                <span>Hybrid</span>
               </div>
-              <h3 class="font-display text-lg font-bold text-[#111827]">DEPI</h3>
-              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Flutter Development Intern</p>
-              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Nov 2025 – Jul 2026</p>
-              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
-                <li>Completed the full Flutter Development track.</li>
-                <li>Completed English language training.</li>
-                <li>Delivered required freelancing gigs.</li>
-              </ul>
+              <div class="rounded-2xl bg-[#F7F6F2] p-4 h-32 flex items-center justify-center mb-4">
+                <img src="./assets/logos/depi.jpg" alt="Digital Egypt Pioneers Initiative (DEPI) Logo" class="max-h-24 w-auto object-contain rounded-lg" />
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-[#111827] tracking-tight">DEPI</h3>
+              <p class="text-xs text-[#64748B] mt-1 leading-snug">Flutter Development Intern · Hybrid<br />Egypt</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
-              <div class="barcode-lines"></div>
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-base tracking-wide uppercase">NOV 2025 – JUL 2026</span>
+              <span class="barcode-lines-white shrink-0" aria-hidden="true"></span>
             </div>
           </article>
         </div>
 
-        <!-- Badge 02 -->
+        <!-- Badge 02: ITIDA GIGs -->
         <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:rotate-2">
           <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
           <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
-          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
-            <div>
-              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
-              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl shadow-md flex flex-col justify-between overflow-hidden flex-1">
+            <div class="p-5 pb-4">
+              <div class="w-10 h-2 rounded-full bg-[#F1F5F9] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-[11px] font-mono-label tracking-widest uppercase mb-3">
+                <span class="text-[#64748B]">FREELANCE PROGRAM</span>
                 <span class="text-[#6D28D9] font-bold">N°02</span>
-                <span>Remote</span>
               </div>
-              <h3 class="font-display text-lg font-bold text-[#111827]">ITIDA · EYouth</h3>
-              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Freelancing Intern</p>
-              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Mar 2026 – May 2026</p>
-              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
-                <li>ITIDA GIGs 3-month structured freelancing program.</li>
-                <li>Wrote proposals, completed paid gigs &amp; managed clients.</li>
-                <li>Attended weekly mentorship sessions.</li>
-              </ul>
+              <div class="rounded-2xl overflow-hidden h-32 flex items-center justify-center mb-4 bg-gradient-to-r from-[#005BFF] to-[#22C55E]">
+                <img src="./assets/logos/itida.jpg" alt="ITIDA GIGs Logo" class="w-full h-full object-cover" />
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-[#111827] tracking-tight">ITIDA · EYouth</h3>
+              <p class="text-xs text-[#64748B] mt-1 leading-snug">Freelancing Intern · Remote<br />Egypt</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
-              <div class="barcode-lines"></div>
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-base tracking-wide uppercase">MAR 2026 – MAY 2026</span>
+              <span class="barcode-lines-white shrink-0" aria-hidden="true"></span>
             </div>
           </article>
         </div>
 
-        <!-- Badge 03 -->
+        <!-- Badge 03: EasyLearn Academy -->
         <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:-rotate-1">
           <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
           <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
-          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
-            <div>
-              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
-              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl shadow-md flex flex-col justify-between overflow-hidden flex-1">
+            <div class="p-5 pb-4">
+              <div class="w-10 h-2 rounded-full bg-[#F1F5F9] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-[11px] font-mono-label tracking-widest uppercase mb-3">
+                <span class="text-[#64748B]">BOOT CAMP</span>
                 <span class="text-[#6D28D9] font-bold">N°03</span>
-                <span>Remote</span>
               </div>
-              <h3 class="font-display text-lg font-bold text-[#111827]">EasyLearn Academy</h3>
-              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Flutter Developer (Boot Camp)</p>
-              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Oct 2025</p>
-              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
-                <li>Intensive Flutter Boot Camp on real-world apps.</li>
-                <li>Practiced state management, architecture &amp; clean workflows.</li>
-              </ul>
+              <div class="rounded-2xl bg-[#0B0D12] p-3 h-32 flex items-center justify-center mb-4 overflow-hidden">
+                <img src="./assets/logos/easylearn.jpg" alt="EasyLearn Academy Logo" class="max-h-28 w-auto object-contain" />
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-[#111827] tracking-tight">EasyLearn Academy</h3>
+              <p class="text-xs text-[#64748B] mt-1 leading-snug">Flutter Developer (Boot Camp) · Remote<br />Egypt</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
-              <div class="barcode-lines"></div>
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-base tracking-wide uppercase">OCT 2025</span>
+              <span class="barcode-lines-white shrink-0" aria-hidden="true"></span>
             </div>
           </article>
         </div>
 
-        <!-- Badge 04 -->
+        <!-- Badge 04: NTI -->
         <div class="grid-item lanyard-wrap snap-center shrink-0 w-[82vw] sm:w-auto lg:rotate-2">
           <div class="hidden lg:block lanyard-strap" aria-hidden="true"></div>
           <div class="hidden lg:block lanyard-clip" aria-hidden="true"></div>
-          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl p-5 shadow-md flex flex-col justify-between flex-1">
-            <div>
-              <div class="w-10 h-1.5 rounded-full bg-[#E2E8F0] mx-auto mb-4" aria-hidden="true"></div>
-              <div class="flex items-center justify-between text-xs font-mono-label text-[#64748B] mb-2">
+          <article class="lanyard-card bg-white border border-[#E2E8F0] rounded-3xl shadow-md flex flex-col justify-between overflow-hidden flex-1">
+            <div class="p-5 pb-4">
+              <div class="w-10 h-2 rounded-full bg-[#F1F5F9] mx-auto mb-4" aria-hidden="true"></div>
+              <div class="flex items-center justify-between text-[11px] font-mono-label tracking-widest uppercase mb-3">
+                <span class="text-[#64748B]">TEAM MEMBER</span>
                 <span class="text-[#6D28D9] font-bold">N°04</span>
-                <span>Menoufia</span>
               </div>
-              <h3 class="font-display text-lg font-bold text-[#111827]">NTI</h3>
-              <p class="text-xs font-semibold text-[#6D28D9] mt-0.5">Flutter Developer</p>
-              <p class="font-mono-label text-[11px] text-[#64748B] mt-1 mb-3">Aug 2025 – Sep 2025</p>
-              <ul class="space-y-1.5 text-xs text-[#475569] list-disc list-inside marker:text-[#6D28D9]">
-                <li>Built &amp; shipped cross-platform Flutter apps.</li>
-                <li>Provider, Bloc/Cubit, REST APIs, SQLite &amp; Firebase.</li>
-                <li>Git &amp; GitHub, client scoping &amp; teamwork.</li>
-              </ul>
+              <div class="rounded-2xl bg-[#F7F6F2] p-3 h-32 flex items-center justify-center mb-4">
+                <img src="./assets/logos/nti.jpg" alt="National Telecommunication Institute (NTI) Logo" class="max-h-24 w-auto object-contain rounded-full" />
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-[#111827] tracking-tight">NTI</h3>
+              <p class="text-xs text-[#64748B] mt-1 leading-snug">Flutter Developer · Menoufia<br />Egypt</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-dashed border-[#CBD5E1]">
-              <div class="barcode-lines"></div>
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-base tracking-wide uppercase">AUG 2025 – SEP 2025</span>
+              <span class="barcode-lines-white shrink-0" aria-hidden="true"></span>
             </div>
           </article>
         </div>

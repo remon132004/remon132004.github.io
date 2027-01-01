@@ -254,21 +254,22 @@ body {
   box-shadow: 0 24px 44px -14px rgba(91, 33, 182, 0.24);
 }
 
-/* Barcode decorative lines */
-.barcode-lines {
+/* White vertical barcode lines inside purple badge footer */
+.barcode-lines-white {
   background-image: repeating-linear-gradient(
     to right,
-    #111827 0px,
-    #111827 2px,
+    #FFFFFF 0px,
+    #FFFFFF 2px,
     transparent 2px,
     transparent 4px,
-    #111827 4px,
-    #111827 5px,
+    #FFFFFF 4px,
+    #FFFFFF 5px,
     transparent 5px,
     transparent 8px
   );
-  height: 14px;
-  opacity: 0.72;
+  width: 52px;
+  height: 22px;
+  opacity: 0.9;
 }
 
 /* Tilted 3D Mockup Preview inside Work Cards */
